@@ -1,0 +1,1382 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,enumitem}
+\usepackage[margin=1in]{geometry}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\hhat}{\widehat{h}}
+
+\title[Relative Height Laws Halve Szpiro's Generic Discriminant Slope]{Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat}
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 15, 2026. This version: December 16, 2026.}
+\subjclass[2020]{Primary 11G50, 11D41, 14G40; Secondary 11G05, 11R29, 20B15}
+\keywords{Szpiro's inequality, Faltings height, varying number fields, finite primitive groups, asymptotic Fermat, extended abc, ruling projections, moving polynomials}
+
+\begin{document}
+
+\begin{abstract}
+We study relative logarithmic height inequalities over varying number fields of bounded relative degree $m$, proving sharp bounds across four topics. On the $(n+1)$-term sum hyperplane, the infimal ordinary-support slope off exceptions of dimension $< q$ lies between the spanning-curve supremum $B_l$ and $\binom{l}{2}$ ($l = n - q + 1$). It drops below $\binom{l}{2}$ whenever $B_l < \binom{l}{2}$, and we settle seven-term cones as well as tangent surfaces with six stationary positions. For a varying base field $F$ of degree $d$ and root discriminant $\delta_F$, we prove universal field costs $O(d^{3/7}(\delta_F + \log 2d))$ for Galois towers and near-optimal bounds in every degree, alongside cyclotomic and Taylor obstructions. For elliptic curves, relative Szpiro and Faltings heights obey exact walls: admissible relative-discriminant slopes are $B > 6$ globally and $B > 3$ generically. We also prove discriminant-free asymptotic Fermat and Catalan--Pillai bounds, uniform moving-polynomial estimates, and simultaneous sharpness for moving polynomial values and factorials. Key steps of the proofs are verified in Lean 4.\footnotemark[1]
+\end{abstract}
+
+\maketitle
+\footnotetext[1]{We verify in Lean 4 selected steps of the proofs of all seven theorems, checked with lake comparator using nanoda 0.4.32. These include the unit construction and the deductions of the Szpiro and Fermat bounds from the stated height, conductor and family estimates, which enter as hypotheses. Lean source: \url{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25/lean}}\setcounter{footnote}{1}
+
+\vspace{-3pt}
+\section{Introduction}\label{sec:intro}
+
+Over a fixed number field $K$, truncated Vojta height inequalities~\cite{Voj87,V,W,ACH} bound $h_{K_Y+D}(P)$ by $N_F(D,P)$ plus the absolute logarithmic root discriminant $\delta_F := (\log|\disc F|)/[F:\QQ]$ with slope $1$. In~\cite{Goe26a}, we separated a varying base field $k \supseteq K$ from a relative extension $F/k$ of bounded degree $[F:k] \le m$, splitting out an explicit base-field term $O(Z(k))$ from the relative logarithmic root discriminant $\Delta := \delta_F - \delta_k$. On a smooth $n$-fold $X$, we obtain the sharp slope $1$ on $\Delta$ outside a proper closed subset of $X$, and for every $m \ge 2$ we drop that slope to $1 - n/2$ outside a proper closed subset of $\Sym^m X$.
+
+In this paper we push those relative bounds to sharp walls across elliptic curves, Diophantine equations, field costs, and sum hyperplanes. For elliptic curves over varying fields, we apply the three-marked line bound directly on the $j$-line and halve the generic $\Delta$-slope in Szpiro's inequality and Faltings height bounds from $6$ to $3$. Using explicit $S_m$-families over $\QQ$, we show that all three walls are sharp: conductor slope $A = 6$, global $\Delta$-slope $B = 6$, and generic slope $B = 3$. Combining these bounds with height lower bounds~\cite{Vou96,AZ00}, we drop $\Delta$ from asymptotic Fermat and Catalan--Pillai exponents, and we prove uniform bounds for moving superelliptic curves, Thue--Mahler forms, abelian subvarieties, and elliptic points.
+
+To control the base-field error $O(Z(k))$ in these bounds, we determine how $Z(F)$ scales over Galois towers, bounded Lie rank, special actions, and arbitrary number fields. Our every-degree bound sits within $O(\log^3 2d)$ of the tower-functional infimum. In the opposite direction, we prove direct cyclotomic, Taylor, and geometric obstructions in the compact comparison. On sum hyperplanes, we relate the ordinary-support slope $A(n,q)$ to the spanning-curve supremum $B_l$ of~\cite{Goe26b,Goe26c}. Using ruling projections, we prove $A(n,q) = c_l \iff B_l = c_l$, settle seven-term cones and six-stationary surfaces, and prove simultaneous sharpness of the moving-polynomial slopes $d$ and $(1 - d)/2$.
+
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{newmid}{RGB}{62,158,98}
+  \definecolor{priorpale}{RGB}{204,236,214}
+  \definecolor{opengray}{RGB}{236,238,242}
+  \definecolor{openborder}{RGB}{125,132,145}
+  \definecolor{barred}{RGB}{182,36,36}
+  \definecolor{softred}{RGB}{246,216,216}
+
+  \fill[priorpale] (0.50, 12.18) rectangle (0.84, 12.42);
+  \draw[newdark!75] (0.50, 12.18) rectangle (0.84, 12.42);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont] at (0.92, 12.30) {Global admissible ($A > 6$, $B > 6$)};
+
+  \fill[newdark] (5.80, 12.18) rectangle (6.14, 12.42);
+  \draw[newdark, thick] (5.80, 12.18) rectangle (6.14, 12.42);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (6.22, 12.30) {New generic region ($3 < B \le 6$)};
+
+  \fill[softred] (11.10, 12.18) rectangle (11.44, 12.42);
+  \fill[pattern=north east lines, pattern color=barred!48] (11.10, 12.18) rectangle (11.44, 12.42);
+  \draw[barred, thick] (11.10, 12.18) rectangle (11.44, 12.42);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=barred!90!black] at (11.52, 12.30) {Impossible (sharp walls)};
+
+  \begin{scope}[yshift=6.30cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 5.15) {(a) Prior knowledge: fixed-base Szpiro ($A > 6$) without varying-base or generic $\Delta$-slope separation};
+
+    \fill[opengray] (2.0, 0.72) rectangle (14.4, 4.72);
+    \fill[priorpale] (8.2, 3.12) rectangle (14.4, 4.72);
+    \draw[newdark!75, thick] (8.2, 3.12) rectangle (14.4, 4.72);
+
+    \draw[newdark!75, dashed, thick] (8.2, 0.72) -- (8.2, 4.72);
+    \draw[black!45, dotted, thick] (2.0, 3.12) -- (14.4, 3.12);
+
+    \node[anchor=center, align=center, font=\fontsize{6.1}{7.0}\selectfont, text=newdark!85!black] at (11.3, 3.92) {\textbf{Fixed-base benchmark~\cite{V,W}:}\\$A > 6$, $B > 6$ on absolute $\delta_F$\\(bounded $[F:\QQ]$)};
+    \node[anchor=center, align=center, font=\fontsize{6.2}{7.2}\selectfont\bfseries, text=black!62] at (5.1, 2.72) {OPEN for varying base $k$\\and exact relative $\Delta = \delta_F - \delta_k$};
+    \node[anchor=center, align=center, font=\fontsize{6.2}{7.2}\selectfont\bfseries, text=black!62] at (11.3, 1.92) {OPEN ($B \le 6$):\\no lower relative $\Delta$-slope known\\globally or generically on $\Sym^m\PP^1$};
+
+    \draw[->, thick] (2.0, 0.72) -- (14.65, 0.72);
+    \draw[->, thick] (2.0, 0.72) -- (2.0, 4.88);
+    \foreach \val/\x in {0/2.0, 2/4.067, 4/6.133, 6/8.2, 8/10.267, 10/12.333, 12/14.4} {
+      \draw[thick] (\x, 0.72) -- (\x, 0.58);
+      \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont] at (\x, 0.54) {$\val$};
+    }
+    \foreach \val/\y in {0/0.72, 3/1.92, 6/3.12, 9/4.32} {
+      \draw[thick] (2.0, \y) -- (1.86, \y);
+      \node[anchor=east, font=\fontsize{6.0}{6.8}\selectfont] at (1.80, \y) {$\val$};
+    }
+    \node[anchor=north, font=\fontsize{6.1}{6.9}\selectfont, text=black!75] at (8.2, 0.14) {Conductor slope $A$ in $H(E) \le A\cdot C(E) + B\cdot\Delta + O_{m,\varepsilon}(Z(k))$};
+    \node[rotate=90, anchor=south, font=\fontsize{6.1}{6.9}\selectfont, text=black!75] at (1.05, 2.72) {Relative $\Delta$-slope $B$};
+  \end{scope}
+
+  \draw[gray!45, thin] (0.0, 5.88) -- (14.65, 5.88);
+
+  \begin{scope}[yshift=0.0cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 5.15) {(b) This paper (Theorem~\ref{thm:szpiro}): exact admissible $(A, B)$ region across every degree $m \ge 2$};
+
+    \fill[softred!85] (2.0, 0.72) rectangle (8.2, 4.72);
+    \fill[pattern=north east lines, pattern color=barred!40] (2.0, 0.72) rectangle (8.2, 4.72);
+
+    \fill[softred!85] (8.2, 0.72) rectangle (14.4, 1.92);
+    \fill[pattern=north east lines, pattern color=barred!40] (8.2, 0.72) rectangle (14.4, 1.92);
+
+    \fill[newdark!82] (8.2, 1.92) rectangle (14.4, 3.12);
+    \fill[priorpale] (8.2, 3.12) rectangle (14.4, 4.72);
+
+    \draw[barred, ultra thick] (8.2, 0.72) -- (8.2, 4.72);
+    \draw[barred, ultra thick] (8.2, 1.92) -- (14.4, 1.92);
+    \draw[newdark, very thick, dashed] (8.2, 3.12) -- (14.4, 3.12);
+
+    \node[anchor=center, align=center, fill=white, draw=barred, thick, rounded corners=2pt, inner sep=2.8pt, font=\fontsize{5.9}{6.8}\selectfont\bfseries, text=barred!90!black] at (5.1, 2.72) {Impossible ($A \le 6$):\\fails for every finite $B$\\even generically (App.~\ref*{app:szpiro-endpoints})};
+    \node[anchor=center, align=center, font=\fontsize{6.0}{6.9}\selectfont, text=newdark!88!black] at (11.3, 3.92) {\textbf{Global varying-base ($A > 6,\, B > 6$):}\\direct on $j$-line $+ O(Z(k))$\\(sharp global wall $B = 6$)};
+    \node[anchor=center, align=center, font=\fontsize{6.1}{7.0}\selectfont\bfseries, text=white] at (11.3, 2.52) {Generic $\Sym^m\PP^1$ ($3 < B \le 6$):\\$\Delta$-slope halved ($12 h_{\mathrm{Falt}}$: $B > 3$)};
+    \node[anchor=center, fill=white, draw=barred, thick, rounded corners=1.5pt, inner sep=2.2pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=barred!90!black] at (11.3, 1.32) {Impossible even generically ($B \le 3$)};
+
+    \draw[->, thick] (2.0, 0.72) -- (14.65, 0.72);
+    \draw[->, thick] (2.0, 0.72) -- (2.0, 4.88);
+    \foreach \val/\x in {0/2.0, 2/4.067, 4/6.133, 6/8.2, 8/10.267, 10/12.333, 12/14.4} {
+      \draw[thick] (\x, 0.72) -- (\x, 0.58);
+      \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont] at (\x, 0.54) {$\val$};
+    }
+    \foreach \val/\y in {0/0.72, 3/1.92, 6/3.12, 9/4.32} {
+      \draw[thick] (2.0, \y) -- (1.86, \y);
+      \node[anchor=east, font=\fontsize{6.0}{6.8}\selectfont] at (1.80, \y) {$\val$};
+    }
+    \node[anchor=north, font=\fontsize{6.1}{6.9}\selectfont, text=black!75] at (8.2, 0.14) {Conductor slope $A$ in $H(E) \le A\cdot C(E) + B\cdot\Delta + O_{m,\varepsilon}(Z(k))$ ($12 h_{\mathrm{Falt}}, 12 h_{\mathrm{st}}, D(E), h(j)$)};
+    \node[rotate=90, anchor=south, font=\fontsize{6.1}{6.9}\selectfont, text=black!75] at (1.05, 2.72) {Relative $\Delta$-slope $B$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\vspace{-4pt}
+\caption{Exact admissible slope region $(A, B)$ for $H(E) \le A\cdot C(E) + B\cdot\Delta + O_{m,\varepsilon}(Z(k))$ (normalized minimal discriminant plus archimedean $\log^+|j|$, log conductor $C(E)$, and base cost $Z(k)$) over $[F:k] \le m$ ($m \ge 2$). In~(a), fixed-base bounds~\cite{V,W} established $A > 6, B > 6$ on absolute $\delta_F$ in bounded degree, leaving varying-base separation and any generic slope below $6$ open. In~(b), Theorem~\ref{thm:szpiro} proves $A > 6, B > 6$ globally over varying $k$, halves the generic $\Delta$-slope on $\Sym^m\PP^1$ down to $B > 3$, and shows directly over $\QQ$ ($S_m$-closure) that all three walls $A \le 6$, global $B \le 6$, and generic $B \le 3$ are impossible.}\label{fig:szpiro-region}
+\end{figure}
+
+Figure~\ref{fig:szpiro-region} and Table~\ref{tab:summary} summarize our main theorems. We build on the varying-base height bounds of~\cite{Goe26a} and the characteristic-zero spanning-curve bounds of~\cite{Goe26b,Goe26c}.
+
+\begin{table}[t!]
+\centering
+\caption{Summary of the main results in this paper across ordinary-support slopes, group-theoretic field costs, relative Szpiro and Diophantine equations, and moving-polynomial sharpness.}\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.12\textwidth}c@{}}
+\toprule
+\textbf{Topic} & \textbf{Prior baseline} & \textbf{Result proved here} & \textbf{Status} & \textbf{Ref.} \\
+\midrule
+Ordinary-support $A(n,q)$ & Wronskian $c_n$~\cite{Goe26a} & $2l - 3 \le B_l \le A(n,q) \le c_l$ ($l = n{-}q{+}1$) & Sharp bounds & \S\ref{sec:ordinary} \\
+Ruling projections ($q \ge 2$) & No drop below $c_l$ & $A(n,q) \le \max(c_{l-1}+2, U_l(B_l))$; $= c_l \iff B_l = c_l$ & Equivalence & \S\ref{sec:ruling} \\
+$7$-term cones \& $6$ fixed & Wronskian $c_6 = 15$~\cite{Goe26a} & Cones, SNC rulings drop to $B_6$; $6$-stat.\ to $\max(B_5, \frac{15}{2})$ & Sharp & App.~\ref{app:seven-term} \\
+Galois-tower $Z(F)$ & $O(d E_F)$ 1-step~\cite{Goe26a} & $O(d^{3/7}E_F)$ ($2/5$ off ${}^2G_2$, $3/8$ off ${}^2B_2,{}^2F_4$) & Optimal tower & \S\ref{sec:field-costs} \\
+Every-degree $Z(F)$ & $O(d E_F)$ general~\cite{Goe26a} & $O(\min\{d E_F,\, r u^2(\delta_F + u\log 2r)\})$ & Within $O(u^3)$ & \S\ref{sec:field-costs}, App.~\ref{app:groups} \\
+Compact-comparison limits & Upper bounds~\cite{Goe26a,V} & Taylor $h(1{:}z) \le \frac{9}{2}h_0/k_0$; cyclotomic $\exp(390X)$ & Lower walls & \S\ref{sec:obstructions-summary}, App.~\ref{app:obstructions} \\
+Relative Szpiro \& Faltings & Fixed-base $A > 6$~\cite{V,W} & Global $B > 6$, generic $B > 3$, walls $A \le 6, B \le 3$ & Exact walls & \S\ref{sec:szpiro}, App.~\ref{app:szpiro-endpoints} \\
+Mordell, Fermat, Thue & Fixed base or with $\Delta$ & $\Delta$-free Fermat/Catalan; moving $y^l = f(x)$, $\hhat_E(P)$ & Uniform & \S\ref{sec:diophantine}, App.~\ref{app:szpiro-endpoints} \\
+Moving polynomials & Upper $d, (1{-}d)/2$~\cite{Goe26a} & Simultaneous sharpness of $d$ and $(1{-}d)/2$; Brocard & Sharp & \S\ref{sec:moving}, App.~\ref{app:moving} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Statement of main results}\label{sec:main-results}
+
+We group our seven theorems into four pillars. Throughout, $K \subseteq k \subseteq F$ are number fields with $[F:k] \le m$ fixed. We set
+\begin{align*}
+  D_L &:= [L:\QQ], \qquad
+  \delta_L := \frac{\log|\disc L|}{D_L}, \qquad
+  u_L := 1 + \log(2 D_L), \qquad
+  E_L := \delta_L + u_L, \\
+  \Delta &:= \delta_F - \delta_k, \qquad
+  s(S) := \sum_{\substack{w \in S \\ w\text{ finite}}} \frac{\log N w}{D_F},
+\end{align*}
+for any finite set $S$ of places of $F$ containing all archimedean places. We write $Z(k)$ for the varying-base field cost from~\cite[Theorem~2]{Goe26a}, recalled in Section~\ref{sec:conventions}.
+
+\medskip
+\noindent\textbf{I. Ordinary-support slopes and ruling-projection rigidity.}
+On the $(n+1)$-term sum hyperplane $X = \{\sum_{i=0}^n X_i = 0\} \subset \PP^n$, take points $P = [X_0:\dots:X_n] \in X(F)$ with nonzero coordinates and no vanishing proper subsum. Let $R_F(P)$ be the normalized mass of finite places of $F$ where the coordinate valuations are not all equal. For $1 \le q \le n - 1$, let $A(n,q)$ be the infimum of all $\beta \ge 0$ such that for every fixed $m \ge 1$ and $\varepsilon > 0$ there is a proper closed subset of $X$ of dimension $< q$ outside which
+\begin{equation}\label{eq:Anq-def}
+  h(P) \le (\beta + \varepsilon)(R_F(P) + \Delta) + O_{m,n,\varepsilon,\beta}(Z(k))
+  \qquad ([F:k] \le m).
+\end{equation}
+Let $c_l := \binom{l}{2}$, and let $B_l$ be the supremum of $d/\chi$ over all characteristic-zero spanning curves of degree $d > 0$, genus $g$, $b$ geometric boundary marks, and log Euler characteristic $\chi := 2g - 2 + b$ in the $(l+1)$-term sum hyperplane (with $B_2 := 1$, as in~\cite{Goe26c}).
+
+\begin{maintheorem}[Ordinary-support dimension drop and curve equality]\label{thm:ordinary}
+Fix $n \ge 2$ and $1 \le q \le n - 1$, and set $l := n - q + 1$.
+\begin{enumerate}
+\item We have
+\begin{equation}\label{eq:Anq-sandwich}
+  2l - 3 \le B_l \le A(n,q) \le c_l.
+\end{equation}
+In particular, $A(n, n-1) = 1$ and $A(n, n-2) = 3$ (for $n \ge 3$).
+\item For $q = 1$ and every $n \ge 3$, we have
+\begin{equation}\label{eq:An1-max}
+  A(n, 1) = \max\bigl(B_n,\, A(n, 2)\bigr), \qquad
+  B_n \le A(n, 1) \le \max(B_n,\, c_{n-1}).
+\end{equation}
+In particular, $A(4, 1) = B_4 \in [5, 6]$ and $A(5, 1) = B_5 \in [7, 10]$.
+\item For every $n \ge 3$, $l_0 \ge 1$, and $\eta > 0$, there are only finitely many spanning curves in $X$ of gonality at most $l_0$ with $d \ge (c_{n-1} + \eta)\chi$.
+\end{enumerate}
+\end{maintheorem}
+
+For $q \ge 2$ and $l = n - q + 1 \ge 4$, we break below $c_l$ as soon as the curve supremum $B_l$ breaks below $c_l$. For seven terms ($n = 6$), any spanning surface with a $1$-parameter family of tangent planes is birational to a ruled surface over a base curve $C$ (either a cone or the tangent developable of a focal curve, which we call a \emph{tangent ruling}). Moving three ruling coordinate zeros to constant sections on $C \times \PP^1$ by a fractional linear change, we obtain seven coordinate zero graphs; we say that the ruling has \emph{six stationary positions} when six of these seven graphs are constant sections.
+
+\begin{maintheorem}[Ruling projections and seven-term surface rigidity]\label{thm:ruling}
+Let $q \ge 2$ and $l := n - q + 1 \ge 4$, and set $c := c_l$ and $b := B_l$. Define
+\begin{equation}\label{eq:Ul-def}
+  U_l(b) := \frac{(c - 1)b + c\bigl((l + 1)b - 1\bigr)}{c - 2 + (l + 1)b}
+          = c - \frac{(c - 1)(c - b)}{c - 2 + (l + 1)b}.
+\end{equation}
+\begin{enumerate}
+\item We have
+\begin{equation}\label{eq:Anq-ruling}
+  B_l \le A(n, q) \le \max\bigl(c_{l-1} + 2,\, U_l(B_l)\bigr),
+\end{equation}
+so $A(n, q) = c_l$ if and only if $B_l = c_l$. At $l = 4$ we have $U_4(B_4) = (35 B_4 - 6)/(5 B_4 + 4)$, and at $l = 5$ we have $U_5(B_5) = (69 B_5 - 10)/(6 B_5 + 8)$.
+\item For fixed $l \ge 4$, the sequence $q \mapsto A(l + q - 1, q)$ is nondecreasing for $q \ge 1$.
+\item For seven terms ($n = 6$), we have $B_6 \le A(6, 1) \le \max(B_6, U_5(B_5))$. On any spanning surface $T \subset X \simeq \PP^5$ that is a cone of vertex support $2 \le k_0 \le 7$, or a tangent ruling with strict normal crossings boundary or constant ruling cross-ratios, we have generic ordinary-support slope at most $B_6$. On any tangent ruling with six stationary positions, even with arbitrary base points and bad fibres, we have generic slope at most $\max(B_5, 15/2) \le B_6$.
+\end{enumerate}
+\end{maintheorem}
+
+\medskip
+\noindent\textbf{II. Group-theoretic field costs and compact-comparison obstructions.}
+We let $F$ be the varying base field in Theorems~\ref{thm:field-costs} and~\ref{thm:obstructions}, and set
+\[
+  d := [F:\QQ], \qquad u := 1 + \log(2d), \qquad E := \delta_F + u, \qquad r := \max\bigl(\{5\} \cup \{m(T)\}\bigr).
+\]
+Here $m(T)$ denotes the minimum proper-subgroup index over all nonabelian composition factors $T$ of the absolute Galois closure group of $F$. We define the \emph{log house} of an algebraic integer $\alpha$ by $h_{\mathrm{house}}(\alpha) := \log\max_\sigma |\sigma(\alpha)|$ over all complex embeddings $\sigma$.
+
+\begin{maintheorem}[Universal group-theoretic field costs]\label{thm:field-costs}
+Let $F$ be a number field with invariants $d, u, E, r$ as above, and set $v := \log(2r)$.
+\begin{enumerate}
+\item \emph{(Galois towers and Lie-type rank).} If $F/\QQ$ is a tower of Galois extensions, then we have $Z(F) \ll d^{3/7} E$. If we exclude small Ree factors ${}^2 G_2(q)$ ($q \ge 27$), we obtain the exponent $2/5$; if we also exclude ${}^2 B_2$ and ${}^2 F_4$, we obtain $3/8$. For any $F$ whose closure has all nonabelian composition factors of Lie type of untwisted rank at most $R \ge 1$, we have
+\[
+  Z(F) \ll (1 + R)^3 \frac{r u^2}{\log^2(2r)} E,
+\]
+and for a single simple Lie-type closure $T$ of rank $\le R$ we have $Z(F) \ll_R m(T) E$.
+\item \emph{(Every degree).} For each number field $F$, there exists a containing field $M \supseteq F$ built by steps of degree at most $r$ or prime-cyclic steps with $\log[M:\QQ] \ll u v$ and $\delta_M \le 3\delta_F$. We therefore obtain
+\begin{equation}\label{eq:Z-every-degree}
+  Z(F) \ll \min\bigl\{d E,\; r u^2(\delta_F + u v)\bigr\}.
+\end{equation}
+\item \emph{(Tower-functional lower bound).} Every containing field $M \supseteq F$ and tower in the field-cost functional of~\cite[Theorem~2]{Goe26a} has numerical cost at least $c(u^2 + r)E$ for an absolute constant $c > 0$. Thus~\eqref{eq:Z-every-degree} lies within $O(u^3)$ of the infimum over all towers and containing fields, and $3/7$ is optimal for the tower functional along ${}^2 G_2(q)$ families.
+\item \emph{(Special actions and radical presentations).} For closure group $\PSL_2(q)$ ($q \ge 4$), we have $Z(F) \ll (q + u^2)E$. Thus $Z(F) \ll d^{2/3}E$ off Borel stabilizers and $Z(F) \ll d^{1/3}E$ when Galois. For $S_m$ or $A_m$ ($m \ge 5$) off natural point stabilizers and their index-$2$ subgroups, we have $Z(F) \ll \sqrt{d}\, E$ (and $O_c(m E)$ when $d \le m^c$). The $\sqrt{d}\,E$ bound (and $d^{2/3}E$ when non-Borel $\PSL_2$ steps are also included) persists in towers with solvable-closure steps. For a radical extension $F = K_0(\xi_1, \dots, \xi_t)$ over abelian $K_0/\QQ$ with $\xi_j^{n_j} = z_j \in K_0^\times$, $n = \lcm_j n_j$, and $t, \log n = O(u)$, we have $h(x) \le (1 + \varepsilon)R_F(x) + O_\varepsilon(Z)$ on $\PP^1 \setminus \{0, 1, \infty\}$ with
+\[
+  Z = \delta_F + (t + 1)(\delta_{K_0} + u) + \Bigl(\sum_{j=1}^t \sqrt{h(z_j)}\Bigr)^2.
+\]
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Compact-comparison obstructions]\label{thm:obstructions}
+In the compact-comparison digit and helper framework of~\cite{Goe26a,V}:
+\begin{enumerate}
+\item \emph{(Taylor-block minimum).} Retaining the zero Taylor column in the witness rows of~\cite[Appendix~C]{V} with digit parameter $k_0$ and reconstructed projective height sum $h_0$ (under a nonpositive witness minimum) forces $h(1:z) \le \frac{9}{2} h_0 / k_0$ for the digit tuple $z$. When $z$ consists of algebraic integers generating a field $\QQ(z)$ of degree $D$ over $\QQ$ containing a quadratic subfield $F$, this forces $h_0 \ge (k_0/9)(\delta_F/(D - 1) - \log(2 D^2 \log_2 D))$.
+\item \emph{(Cyclotomic helper wall).} Let $F$ be quadratic with odd squarefree discriminant part $f > 1$ having $w$ prime factors, let $K$ be any cyclotomic field containing $\mu_{8f}$, and let $[L:K] = b$. Suppose a tuple $z \in \OO_L^t$ of log house $\le Y$ recovers an irrational $x = A(z)/B(z) \in F \setminus \QQ$ via rational polynomials of degree $\le c$ ($c \ge 1$, $B(z) \neq 0$), and for distinct rational primes $l$ helper tuples $z_l \in \OO_L^t$ of log house $\le Y_1$ satisfy $z_l \equiv z \pmod{l^s \OO_L}$ with $W = \sum_l s \log l \ge 2(b c Y + w\log 2 + C_{b,c,t})$. Then
+\[
+  b c Y_1 \ge \frac{\log f}{4} - w\log 2 - C_{b,c,t}.
+\]
+In the comparison height $H$ and scale parameter $X$ of~\cite[Appendix~A.4]{Goe26a} (with $t = O(k_0)$ digits), for large $H$ and sufficiently large $X$ this forces $H \ge \exp(390 X)((\log f)/4 - w\log 2 - O_{b,c,k_0}(1))/(bc)$.
+\item \emph{(Geometric lower bound).} On the lifted surface $Y \to \PP^1 \times \PP^1$ of~\cite[\S3.1]{Goe26a} with contact parameter $m_0 > 4$ and fixed ample divisor $A$, the quadratic family $x^2 - (P^2 + 2)x + 1 = 0$ ($P = 3^t$) forces any uniform estimate $h_{K_Y} \le \xi h_A + B_{m_0}(\xi)\delta_F + O_{m_0,\xi}(1)$ off a proper closed subset to satisfy $B_{m_0}(\xi) \ge 1 - 4/m_0 - C_{m_0} \xi$ whenever $1 - 4/m_0 - C_{m_0} \xi > 0$.
+\end{enumerate}
+\end{maintheorem}
+
+\medskip
+\noindent\textbf{III. Relative Szpiro, Faltings heights, and Diophantine applications.}
+For an elliptic curve $E/F$ with $[F:k] \le m$, we set
+\begin{align*}
+  D(E) &:= \frac{\log N(\Delta_{\min}(E/F))}{[F:\QQ]}, \qquad
+  C(E) := \frac{\log N(\operatorname{cond}(E/F))}{[F:\QQ]}, \\
+  H(E) &:= D(E) + \frac{1}{[F:\QQ]} \sum_{\sigma \colon F \hookrightarrow \CC} \log^+|\sigma j(E)|,
+\end{align*}
+and write $h_{\mathrm{Falt}}(E/F)$ and $h_{\mathrm{st}}(E)$ for the Faltings height and stable Faltings height normalized as in Section~\ref{sec:szpiro-proof}.
+
+\begin{maintheorem}[Relative Szpiro, Faltings heights, and exact endpoints]\label{thm:szpiro}
+Fix $m \ge 1$ and $\varepsilon > 0$.
+\begin{enumerate}
+\item \emph{(Global varying-base bound).} For every elliptic curve $E/F$ with $[F:k] \le m$, we have
+\begin{equation}\label{eq:szpiro-global}
+  H(E) \le (6 + \varepsilon)\bigl(C(E) + \Delta\bigr) + O_{m,\varepsilon}(Z(k)).
+\end{equation}
+The same upper bound holds for $D(E)$, $h(j(E))$, $12 h_{\mathrm{Falt}}(E/F)$, and $12 h_{\mathrm{st}}(E)$.
+\item \emph{(Generic halving on $\Sym^m\PP^1$).} Fix $m \ge 2$, and suppose $[k(j):k] = [F:k] = m$. Outside a fixed proper closed subset of $\Sym^m\PP^1$ for the conjugate configuration of $j(E)$, we have
+\begin{equation}\label{eq:szpiro-generic}
+  H(E) \le (6 + \varepsilon)C(E) + (3 + \varepsilon)\Delta + O_{m,\varepsilon}(Z(k)).
+\end{equation}
+The same bound holds for $12 h_{\mathrm{Falt}}(E/F)$ and $12 h_{\mathrm{st}}(E)$. On any fixed locus of dimension $n > 0$ in $\Sym^m\PP^1$, outside a further proper closed subset we replace $\Delta$ in~\eqref{eq:szpiro-global} by $\min(1, m/(2n))\Delta$, with constants depending also on the locus.
+\item \emph{(Sharp exact endpoints).} Fix $m \ge 2$ over $k = \QQ$, restricting even to curves whose $j$-invariant generates $F$ with Galois closure $S_m$. For any conductor slope $A > 6$, the admissible discriminant slopes are precisely $B > 6$ globally and $B > 3$ generically. For $A \le 6$, no finite $B$ works even generically. All three endpoints hold separately for $D(E)$, $H(E)$, $h(j(E))$, $12 h_{\mathrm{Falt}}(E/F)$, and $12 h_{\mathrm{st}}(E)$.
+\end{enumerate}
+\end{maintheorem}
+
+Set $L(d) := d(\log(3d)/\log\log(5d))^3$, with $B(k) := 1$ for abelian $k/\QQ$ and $B(k) := L(D_k)$ otherwise.
+
+\begin{maintheorem}[Uniform Diophantine consequences over varying fields]\label{thm:diophantine}
+Fix $m \ge 1$ and $\varepsilon > 0$.
+\begin{enumerate}
+\item \emph{(Moving superelliptic curves and Hall's inequality).} Fix $l \ge 2$ and $b \ge 1$, and set $a_{\mathrm{int}} := b(1 - 1/l) - 1$ and $a_{\mathrm{proj}} := a_{\mathrm{int}} - \gcd(l,b)/l$. Let $f \in F[X]$ be any squarefree polynomial of degree $b$ with affine coefficient height $h_f := h([1 : a_0 : \dots : a_b])$. On $S$-integral affine solutions to $y^l = f(x)$, whenever $a_{\mathrm{int}} > 0$ we have
+\[
+  (a_{\mathrm{int}} - \varepsilon) h(x) \le s(S) + \Delta + O_{b,l,m,\varepsilon}(Z(k) + h_f),
+\]
+uniformly in $f$. For arbitrary $x \in F$ with $a_{\mathrm{proj}} > 0$, we replace $a_{\mathrm{int}}$ by $a_{\mathrm{proj}}$ and drop $s(S)$. On $S$-integral $x, y$ with $c := x^3 - y^2 \neq 0$, we have $\max(3h(x), 2h(y)) \le (1+\varepsilon)h(c) + 5 R_6(c) + (6+\varepsilon)(s(S) + \Delta) + O_{m,\varepsilon}(Z(k))$, where $R_6(c)$ counts places outside $S$ with $6 \nmid \ord_v c$.
+\item \emph{(Generalized and $\Delta$-free asymptotic Fermat).} Consider $A x^p + B y^q = C z^r$ with $A,B,C,x,y,z \in F^\times$, $\sigma := 1/p + 1/q + 1/r < 1$, and $H := h([A x^p : B y^q : C z^r])$. Let $S$ contain all places of unequal coefficient orders and all places where $\lcm(p,q,r) \nmid \min(p\ord_v x, q\ord_v y, r\ord_v z)$. Uniformly in $(p,q,r)$, we have $(1 - \sigma) H \le (1 + \varepsilon)(s(S) + \Delta) + O_{m,\varepsilon}(Z(k))$. For equal exponent $n \ge 4$ and any non-torsion point $[x:y:z]$ of positive height, $\Delta$ drops out completely:
+\[
+  n \ll_m B(k)\bigl(Z(k) + h_c\bigr), \qquad h_c := h([A:B:C]).
+\]
+For general $(p,q,r)$ with $\sigma < 1$, put $g := \gcd(p,q)$, $u_0 := x^{p/g}/y^{q/g}$, and $T := k(u_0, A/C, B/C)$. If $r \nmid [F:T]$ and $u_0$ is non-torsion, then $g \ll_m B(k)(Z(k) + s(S) + h_c)$. The divisibility condition $r \nmid [F:T]$ is sharp via the quadratic family $z = \sqrt{2^p + 1}$, and the unit example over $\QQ(\sqrt{5})$ rules out any unrestricted upper bound on $\min(p, q, r)$ for pairwise coprime exponents.
+\item \emph{(Catalan--Pillai and moving Thue--Mahler).} For nonzero $S$-integral $x, y$ solving $A x^p - B y^q = C$ with $1/p + 1/q < 1$ and $H := h([A x^p : B y^q : C])$, we have $H + p h(x) + q h(y) \ll_m Z(k) + s(S) + h_c + \Delta$. When $q \nmid [F : k(x, A/C, B/C)]$ and $x$ is non-torsion, we obtain $p \ll_m B(k)(Z(k) + s(S) + h_c)$, free of $\Delta$, with sharpness via $x^p - y^2 = 1$. Next let $G$ vary over squarefree binary forms of degree $b \ge 3$ over $F$ of projective height $h_G$, and take $P = [x:y] \in \PP^1(F)$ with $G(x,y) \neq 0$. If $S$ contains all finite places where the locally primitive evaluation of $G(x,y)$ vanishes, then $(b - 2 - \varepsilon) h(P) \le s(S) + \Delta + O_{b,m,\varepsilon}(Z(k) + h_G)$.
+\item \emph{(Abelian varieties, varying elliptic points, and modular/Belyi curves).} On a fixed abelian variety $A_0$ with symmetric ample canonical height $\hhat$, let $\Sp(X)$ be the union of positive-dimensional translates of abelian subvarieties geometrically contained in a closed subvariety $X \subseteq A_0$. Then $\hhat(P) \ll_X Z(k) + \Delta$ on $(X \setminus \Sp(X))(F)$. For any effective ample divisor $D \subset A_0$, we have $\hhat(P) \ll_{A_0,D} Z(k) + \Delta + N_F(D,P)$ on all of $(A_0 \setminus D)(F)$ with no geometric exception. On any elliptic curve $E/F$ and $P \in E(F) \setminus \{O\}$, set $\hhat_E(P) := \lim_{j \to \infty} 4^{-j} h(x(2^j P))/2$, let $R_{\mathrm{bad}}$ be the normalized weight of bad-reduction places of $E/F$, and let $R_O(P)$ be the normalized weight of good places where $P$ reduces to $O$. Then
+\[
+  \hhat_E(P) \le (1 + \varepsilon)\bigl(R_O(P) + R_{\mathrm{bad}} + \Delta\bigr) + O_{m,\varepsilon}\bigl(1 + h(j(E)) + Z(k)\bigr) \ll_m R_O(P) + C(E) + \Delta + Z(k).
+\]
+Finally, on a fixed curve $C/K$ with finite $f \colon C \to \PP^1$ of degree $d$ and reduced $D$ of degree $s$ satisfying $2g - 2 + s > 0$, we have $((2g - 2 + s)/d - \varepsilon)h(f(P)) \le N_F(D,P) + \Delta + O(Z(k))$ off $D$.
+\end{enumerate}
+\end{maintheorem}
+
+\medskip
+\noindent\textbf{IV. Simultaneous sharpness for moving polynomial values and factorials.}
+Recall from~\cite[\S6.2]{Goe26a} the moving-polynomial height bound. Let $f$ have degree $d \ge 2$ and projective coefficient height $H$, and let $x \in F$ be $S$-integral with every positive valuation of the locally primitive value $f(x) \neq 0$ outside $S$ at least $l$. Put $c := 1/l$ for $l \ge 2$ or $c := 0$ for $l = \infty$, and $a := d(1 - c) - 1$. Then
+\begin{equation}\label{eq:moving-upper}
+  (a - \eta) h(x) \le s(S) + (d + c + \eta) H + \beta \Delta + O_{m,d,\eta}(Z(k)),
+\end{equation}
+where $\beta = 1$ off a proper closed subset of $\PP^1 \times \PP^d$, and $\beta = (1 - d)/2$ off a proper closed subset of $\Sym^m(\PP^1 \times \PP^d)$ when $F = k(x, [f])$ has exact degree $m \ge 2$.
+
+\begin{maintheorem}[Simultaneous sharpness for moving polynomials and factorials]\label{thm:moving}
+Fix integers $d \ge 2$ and $m \ge 2$.
+\begin{enumerate}
+\item \emph{(Over $\QQ$ with $S = \emptyset$ and $l \to \infty$).} No fixed positive drop below the coefficient $d$ on $H$ in~\eqref{eq:moving-upper} holds uniformly over all sufficiently large finite multiplicities $l$, even over $k = F = \QQ$ with $S = \emptyset$ and genuinely powerful values.
+\item \emph{(Simultaneous sharpness on $\Sym^m(\PP^1 \times \PP^d)$).} For each exact relative degree $m \ge 2$, the slope pair $(d,\, (1 - d)/2)$ at $c = 0$ in~\eqref{eq:moving-upper} is simultaneously sharp: neither $d$ nor $(1 - d)/2$ drops by any fixed positive amount while the other stays fixed, uniformly over all sufficiently large $l$. The point-scope slope $\beta = 1$ and the fixed-polynomial line slope $\beta = 1/2$ are sharp as well.
+\item \emph{(Relative factorials and Brocard).} Let $x \in F$ be integral, $f$ squarefree of degree $d \ge 2$, $a \in F^\times$, and $N_1, \dots, N_t \ge 1$ positive integers with $f(x) = a M$ for $M = \prod_{j=1}^t N_j!$. Set $N := \max N_j$, $L := \log M$, and $H_0 := h_{\mathrm{aff}}(f) + h(a)$, where $h_{\mathrm{aff}}(f) := h([1 : \text{coeffs of } f])$. Uniformly in $t$, we have $((d - 1 - \eta)/d)L \le \Delta + O_{m,d,\eta}(N + H_0 + Z(k))$. On Brocard's equation $N! + 1 = x^2$ over $k = \QQ$, the resulting lower bound $\Delta \ge (1/2 - o(1))\log N!$ is sharp.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Conventions and inputs}\label{sec:conventions}
+
+We use absolute logarithmic heights over towers $K \subseteq k \subseteq F$ with $[F:k] \le m$ fixed. For a finite place $w$ of $L$, set $\omega_w := (\log N w)/D_L$ and $N_L(D, y) := \sum_{w\text{ finite},\, y\text{ meets }D\text{ at }w} \omega_w$. Every implied constant and proper closed exceptional set depends only on the ambient varieties, $m$, tuple lengths, and $\varepsilon > 0$---never on $k, F, S$, or points.
+
+From~\cite[Theorem~2]{Goe26a}, $Z(k)$ is the infimum over towers from $\QQ$ to any $M \supseteq k$ with step degrees $e_i > 1$ of
+\begin{equation}\label{eq:Z-tower}
+  \Bigl(u_M + \sum\nolimits' \sqrt{e_i}\Bigr)^2 E_M,
+\end{equation}
+skipping prime-cyclic steps in the primed sum. For abelian $k$ we also allow $1 + \delta_k$, and we take the minimum against the presentation cost $(\sqrt{E_M} + \sum_i \sqrt{E_M + e_i h(\theta_i)})^2$ over step generators $\theta_i$~\cite[Theorem~1]{Goe26a}. Any upper bound for $Z$ up to a fixed factor leaves every estimate valid.
+
+Our varying-base upper bounds rely on~\cite[Theorems~1--8]{Goe26a} (building on~\cite{W,V,ACH}). By contrast, the tower lower bound (Theorem~\ref{thm:field-costs}(3)), the compact-comparison obstructions (Theorem~\ref{thm:obstructions}(1)--(3)), and the relative Szpiro endpoint families (Theorem~\ref{thm:szpiro}(3)) are proved directly. For a smooth projective pair $(Y, D)$ with reduced strict normal crossings boundary and ample $A$,~\cite[Theorems~3--8]{Goe26a} give off a proper closed subset
+\begin{equation}\label{eq:rel-vojta}
+  h_{K_Y + D}(y) \le N_F(D, y) + \Delta + \varepsilon h_A(y) + O(Z(k)).
+\end{equation}
+When $y$ generates an extension of exact degree $[F:k] = m \ge 2$, the $\Delta$-factor drops to $1 - \dim(Y)/2$ off a proper closed subset of $\Sym^m Y$. Adjoining a fixed finite extension $K'$ scales $Z(k)$ by $O_{K'}(1)$ and shifts $\Delta$ by $O_{K'}(1)$; the relative different gives $N_L(D, y) \le N_F(D, y) + \delta_F - \delta_L + O(1)$ for $k \subseteq L \subseteq F$.
+
+\section{Ordinary-support slopes and ruling-projection rigidity}\label{sec:ordinary}
+
+This section proves Theorem~\ref{thm:ordinary} and parts~(1)--(2) of Theorem~\ref{thm:ruling}. We pair the Mirandola--Z\'emor product-space inequality on loci of dimension $p \ge q$ with spanning-curve lower tests over varying fields. Ruling projections then control the unique jet-rank pattern that attains $c_l$; the seven-term cone and six-stationary surface proofs of Theorem~\ref{thm:ruling}(3) appear in Appendix~\ref{app:seven-term}.
+
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{newmid}{RGB}{62,158,98}
+  \definecolor{priorpale}{RGB}{204,236,214}
+  \definecolor{navy}{RGB}{24,68,122}
+  \definecolor{barred}{RGB}{182,36,36}
+  \definecolor{softred}{RGB}{246,216,216}
+
+  \begin{scope}[yshift=5.65cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 4.75) {(a) Ruling-projection ceiling $U_l(b)$ vs.\ curve ratio $b = B_l$ (Theorem~\ref{thm:ruling}): $U_l(b) < c_l \iff b < c_l$};
+
+    \draw[gray!25, thin] (2.2, 0.85) grid[xstep=2.9, ystep=0.825] (13.8, 4.15);
+    \fill[priorpale!55] (2.2, 0.85) -- (13.8, 4.15) -- (13.8, 0.85) -- cycle;
+
+    \draw[black!55, dashed, thick] (2.2, 0.85) -- (13.8, 4.15);
+    \draw[barred, very thick] (2.2, 4.15) -- (13.8, 4.15);
+
+    \draw[navy, ultra thick] plot[smooth] coordinates {
+      (2.2, 3.581) (4.52, 3.710) (6.84, 3.831) (9.16, 3.944) (11.48, 4.050) (13.8, 4.150)
+    };
+    \foreach \x/\y in {2.2/3.581, 6.84/3.831, 11.48/4.050, 13.8/4.150} {
+      \fill[navy] (\x, \y) circle (2.4pt);
+    }
+
+    \draw[newdark, very thick, dash dot] plot[smooth] coordinates {
+      (2.2, 3.556) (4.52, 3.707) (6.84, 3.838) (9.16, 3.955) (11.48, 4.058) (13.8, 4.150)
+    };
+    \foreach \x/\y in {2.2/3.556, 4.52/3.707, 9.16/3.955} {
+      \fill[white] (\x, \y) circle (2.3pt);
+      \draw[newdark, thick] (\x, \y) circle (2.3pt);
+    }
+
+    \node[anchor=south west, font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=barred!90!black] at (2.35, 4.20) {Wronskian ceiling $c_l$ (reached iff $B_l = c_l$)};
+    \node[anchor=north west, align=left, fill=white, inner sep=1.5pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=navy] at (2.35, 3.46) {$U_4(b) = (35b-6)/(5b+4)$\\($l=4$, $U_4(5) = 169/29 < 6$)};
+    \node[anchor=north west, align=left, fill=white, inner sep=1.5pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=newdark] at (2.35, 2.86) {$U_5(b) = (69b-10)/(6b+8)$\\($l=5$, $U_5(7) = 473/50 < 10$)};
+    \node[anchor=south east, font=\fontsize{5.9}{6.7}\selectfont, text=black!70] at (13.55, 1.10) {Lower test $A(n,q) \ge B_l$ (diagonal)};
+
+    \draw[->, thick] (2.2, 0.85) -- (14.15, 0.85);
+    \draw[->, thick] (2.2, 0.85) -- (2.2, 4.45);
+    \foreach \lbl/\x in {$0$ ($2l{-}3$)/2.2, $0.25$/5.1, $0.50$/8.0, $0.75$/10.9, $1$ ($c_l$)/13.8} {
+      \draw[thick] (\x, 0.85) -- (\x, 0.72);
+      \node[anchor=north, font=\fontsize{5.9}{6.7}\selectfont] at (\x, 0.68) {\lbl};
+    }
+    \foreach \lbl/\y in {$0$/0.85, $0.25$/1.675, $0.50$/2.50, $0.75$/3.325, $1$/4.15} {
+      \draw[thick] (2.2, \y) -- (2.06, \y);
+      \node[anchor=east, font=\fontsize{5.9}{6.7}\selectfont] at (2.00, \y) {\lbl};
+    }
+    \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (8.0, 0.20) {Normalized curve supremum $(B_l - (2l-3))/(c_l - (2l-3))$};
+    \node[rotate=90, anchor=south, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (1.10, 2.50) {Normalized upper bound};
+  \end{scope}
+
+  \draw[gray!45, thin] (0.0, 5.20) -- (14.15, 5.20);
+
+  \begin{scope}[yshift=0.0cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 4.72) {(b) Moving degree-$d$ polynomials (Theorem~\ref{thm:moving}): simultaneous sharp joint $\Delta$-slope $\beta(d) = (1-d)/2$};
+
+    \fill[priorpale!75] (2.2, 3.95) rectangle (13.6, 4.35);
+    \fill[newmid!30] (2.2, 3.25) -- (13.6, 3.25) -- (13.6, 1.416) -- (2.2, 3.012) -- cycle;
+    \fill[softred!85] (2.2, 0.90) -- (13.6, 0.90) -- (13.6, 1.416) -- (2.2, 3.012) -- cycle;
+    \fill[pattern=north east lines, pattern color=barred!38] (2.2, 0.90) -- (13.6, 0.90) -- (13.6, 1.416) -- (2.2, 3.012) -- cycle;
+
+    \draw[black!50, dotted, thick] (2.2, 3.25) -- (13.6, 3.25);
+    \draw[newdark!80, very thick] (2.2, 3.95) -- (13.6, 3.95);
+    \draw[newdark, ultra thick] (3.0, 2.90) -- (13.0, 1.50);
+    \draw[newdark, thick, densely dashed] (2.2, 3.012) -- (3.0, 2.90);
+    \draw[newdark, thick, densely dashed] (13.0, 1.50) -- (13.6, 1.416);
+
+    \foreach \d/\x/\y in {2/3.0/2.90, 3/5.5/2.55, 4/8.0/2.20, 5/10.5/1.85, 6/13.0/1.50} {
+      \fill[newdark] (\x, \y) circle (2.6pt);
+    }
+
+    \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont, text=newdark!88!black] at (2.40, 4.13) {\textbf{Point-scope sharp wall:} $\beta = 1$ on $\PP^1 \times \PP^d$};
+    \node[anchor=east, align=left, fill=white, draw=newdark, thick, rounded corners=1.5pt, inner sep=2.2pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=newdark] at (13.35, 2.65) {Negative $\Delta$-slope on $\Sym^m(\PP^1 \times \PP^d)$:\\$\beta(d) = (1 - d)/2$ sharp with $H$-cost $d$};
+    \node[anchor=west, fill=white, draw=barred, thick, rounded corners=1.5pt, inner sep=2.2pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=barred!90!black] at (2.55, 1.38) {Impossible ($\beta < (1-d)/2$ at $H$-cost $d$, App.~\ref*{app:moving})};
+
+    \draw[->, thick] (2.2, 0.90) -- (14.15, 0.90);
+    \draw[->, thick] (2.2, 0.90) -- (2.2, 4.48);
+    \foreach \d/\x in {2/3.0, 3/5.5, 4/8.0, 5/10.5, 6/13.0} {
+      \draw[thick] (\x, 0.90) -- (\x, 0.77);
+      \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont] at (\x, 0.73) {$d=\d$};
+    }
+    \foreach \lbl/\y in {$-3$/1.15, $-2$/1.85, $-1$/2.55, $0$/3.25, $+1$/3.95} {
+      \draw[thick] (2.2, \y) -- (2.06, \y);
+      \node[anchor=east, font=\fontsize{6.0}{6.8}\selectfont] at (2.00, \y) {\lbl};
+    }
+    \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (8.0, 0.22) {Polynomial degree $d = \deg f \ge 2$};
+    \node[rotate=90, anchor=south, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (1.10, 2.65) {Joint $\Delta$-slope $\beta$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Sharp geometric and Diophantine walls in Theorems~\ref{thm:ruling} and~\ref{thm:moving}. In~(a), we plot the ruling-projection bound $U_l(b)$ for $l = 4$ and $l = 5$: it stays strictly below the Wronskian wall $c_l$ for all $2l - 3 \le b < c_l$ and meets $c_l$ only at $b = c_l$ (the two normalized curves nearly overlap, starting at $24/29 \approx 0.828$ and $41/50 = 0.820$ at the left endpoint). In~(b), we plot the joint discriminant slope $\beta(d) = (1 - d)/2$ on $\Sym^m(\PP^1 \times \PP^d)$ for moving degree-$d$ polynomials at $c = 0$: it turns strictly negative for every $d \ge 2$ and matches the sharp $H(f)$-cost $d$.}\label{fig:ruling-moving}
+\end{figure}
+
+\subsection{Upper and lower bounds for \texorpdfstring{$A(n, q)$}{A(n, q)}}\label{sec:Anq-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+We first prove the upper bound $A(n, q) \le c_l$, where $l = n - q + 1$. Suppose for contradiction that~\eqref{eq:Anq-def} fails at some $\beta > c_l$ for fixed $m, \varepsilon > 0$. We pick a violating sequence $P_\nu$ whose additive terms grow without bound while avoiding every closed subset of dimension $< q$ over $\overline{\QQ}$ in turn. Let $T \subseteq X$ be a minimal closed irreducible locus holding infinitely many terms of this sequence. Once we pass to a subsequence on which $P_\nu$ is generic on $T$, we have
+\[
+  H := h(P_\nu) \to \infty, \qquad Z(k) = o(H), \qquad R_F(P_\nu) + \Delta = O(H).
+\]
+We pick one point $P_\nu$ outside all overlaps with distinct conjugates of $T$. Its field fixes the field of definition $K'$ of $T$ inside $F$. When we replace $k$ by $k K'$ and pass to the point field via the relative different, we enlarge $Z(k)$ by at most a fixed factor and add $O(1)$ to $\Delta$. On any smooth boundary model of $T$, we also see that every fixed ample height is $O(H)$ since the rational inverse is regular on a dense open subset.
+
+With $p := \dim T \ge q$, we pass to a smooth model of $T$ and let $r \le n$ be the vector-space dimension over constants of the linear span of the coordinates on $T$. The $t := n + 1 - r$ constant linear relations span a subspace $U$ containing $\mathbf{1}$. In a local frame over $k(T)$ with coordinates $f_0, \dots, f_n$, we let $V$ be the span of $\mathbf{1}$ together with all logarithmic derivative rows $(D f_i / f_i)_{i=0}^n$. Since the projective map has generic rank $p$ and coordinate ratios cancel the common scalar, we have $\dim V = p + 1$ and $r \ge p + 1$.
+
+When we divide the columns of the vector jet matrix of~\cite[Appendix~C.3]{Goe26a} by $f_i$, we find that orders $0$ and $1$ span the coordinatewise product space $U V$. Clearly $\mathbf{1} \in U V$, and $U V$ is orthogonal to $(f_i)$ since the constant relations and their derivatives vanish. Only scalar diagonal matrices fix $U V$: if a nonconstant diagonal matrix fixed $U V$, we take a polynomial in it over $k(T)$ projecting onto a nonempty proper level set and place that indicator vector in $U V$, whose dot product with $(f_i)$ contradicts nondegeneracy. The Mirandola--Z\'emor product-space inequality~\cite[Theorem~3.3]{MZ15} in $k(T)^{n+1}$ gives us
+\begin{equation}\label{eq:mz-bound}
+  \dim(U V) \ge \dim U + \dim V - 1 = t + p.
+\end{equation}
+
+By~\eqref{eq:mz-bound}, the order-$1$ rank step $j_1$ obeys $j_1 \ge p$, so we have at most $r - 1 - j_1$ higher rows of derivative orders at most $2, 3, \dots, r - j_1$. Should the row spaces stall below rank $n$, differentiation preserves that subspace; in reduced echelon form, we read off a basis vector with zero derivative and obtain a new constant linear relation.
+
+Now we turn to the modified log cotangent matrix of~\cite[\S4.2--\S4.3]{Goe26a}. Each copy enlarges at most one row (at most $t$ enlarged rows in total), and we never reuse a row inside the same minor. Away from contact places, the residue check of~\cite[\S4.3]{Goe26a} yields one extra order per enlarged row. In the order-$1$ block, we thus get at most $\min(t, j_1)$ copies of $e - 1 + \mathbf{1}_{\mathrm{contact}}$, while each higher row adds its own derivative order. When we sum these weights, we find
+\[
+  \min(t, j_1) + c_{r - j_1 + 1} - 1 \le \min(t, p) + c_{r - p + 1} - 1 \le c_{n - p + 1}.
+\]
+The first inequality holds since the left-hand side decreases as $j_1$ rises up to $r - 1$; the second comes from $n - p + 1 = (r - p + 1) + (t - 1)$ with $r - p + 1 \ge 2$.
+
+Given a $t \times (n + 1)$ basis matrix of $U$ with columns $b_0, \dots, b_n \in k^t$, we form the minor on columns $b_i f_i$, omit one column, and divide by $\prod_{i=0}^n f_i$. At every branch, the sum relation lets us drop a unit, so lower rows vanish modulo earlier exterior blocks and we obtain a regular map from the height line bundle. Once we pair this map with the small dual basis of~\cite[\S4]{Goe26a} along the conjugate locus, we get an integral value outside finitely many fixed primes and an archimedean error $o(H)$. We sum $e - 1$ through the relative different and bound the total pole weight by
+\[
+  c_{n-p+1}\bigl(R_F(P) + \Delta\bigr) + o(H).
+\]
+By the product formula, this contradicts $\beta > c_l \ge c_{n-p+1}$, so we conclude $A(n, q) \le c_l$. At $n = 4$, every nonspanning curve has $r \le 3$ and multiplier at most $3$, so off finitely many curves we get slope $3 + \varepsilon$.
+
+When $q = 1$, only finitely many nondegenerate curves survive the $q = 2$ bound. On each such curve, we pass to the smooth model away from singularities. Outside finitely many fixed primes, properness matches the reduced boundary count with $R_F(P)$, and degree comparison gives $h_{K_C + B} \ge (\chi/d - \eta)h - O_\eta(1)$. On each curve we apply~\eqref{eq:rel-vojta} with small $\eta$ and combine it with~\cite[Theorem~7]{Goe26c}; every slope is then bounded by $B_n$, and we get
+\[
+  A(n, 1) \le \max\bigl(B_n,\, A(n, 2)\bigr) \le \max(B_n,\, c_{n-1}).
+\]
+
+For the lower bound $B_l \le A(n, q)$, we extend~\cite[Proposition~1]{Gr26} to varying fields. When $q = 1$, we fix a spanning curve $C \to X$ over a number field $k$ over which the smooth model, the map, the boundary $B$, and all ramification points are defined. We pick a nonconstant ratio $f = X_i / X_j$ of degree $l_f$ on $C$, put $A := f^{-1}(\{0, \infty\})_{\mathrm{red}}$, and let $R'$ be the part of the ramification divisor $R_f$ off $A$. Since ramification above $\{0, \infty\}$ has degree $2 l_f - |A|$, Riemann--Hurwitz gives us
+\[
+  \deg R' = 2g - 2 + |A|, \qquad \deg(R' + B - A) = \chi.
+\]
+We now set $t = 2^j \in k$ with $j \to \infty$, pick $P_j \in f^{-1}(t)$, and write $F_j := k(P_j)$, so $[F_j : k] \le l_f$. Once we omit finitely many $j$, the point $P_j$ avoids all singularities, zero subsums, $B$, and $R_f$. Thus $P_j$ generates $F_j$ and $h_j := h(P_j) \to \infty$.
+
+Over $\OO_{k, S_0}$ (off residue characteristics $\le l_f$ and bad primes), we spread $f$ so that it stays \'etale off $R_f$. At every good place $v$ of $k$, $t$ is a unit reducing off $A$. When $w \mid v$ has ramification index $e$ in $F_{j,w}/k_v$, we have $e = 1$ unless $P_j$ reduces to a ramification point $Q \in R'$ of geometric index $a$, where the finite flat local ring has rank $a$ and forces $e \le a$. By tameness, $e - 1$ equals the relative different order, while meeting $B - A$ adds at least one order even at ramified places. When we sum over all places, we get
+\[
+  R_j + \delta_{F_j} - \delta_k \le h_{R' + B - A}(P_j) + O(1) \le \Bigl(\frac{\chi}{d} + \eta\Bigr) h_j + O_\eta(1).
+\]
+With $k$ fixed and $m = l_f$, no $\beta < d/\chi$ can satisfy~\eqref{eq:Anq-def}.
+
+For general $1 \le q \le n - 1$, we start from a spanning curve in the $(l+1)$-term hyperplane and split one coordinate into $q$ nonzero constant multiples summing to $1$; this builds an $(n+1)$-term family of dimension $q$ with no identically zero proper subsum. We fix the degree bound $m$ from the coordinate ratio before picking any candidate exceptional set of dimension $< q$, and we then choose rational multipliers outside that set. Once we specialize $t = 2^j$ as above, we obtain $B_l \le A(n, q)$. From the rational Browkin--Brzezi\'nski curves~\cite{BB94,Goe26b}, we have $2l - 3 \le B_l$, which proves~\eqref{eq:Anq-sandwich}; when we pair this with $A(n, 1) \ge A(n, 2)$, we get~\eqref{eq:An1-max}. Since $B_4 \ge 5 > 3 = c_3$ and $B_5 \ge 7 > 6 = c_4$ (while $B_4 \le 6$ and $B_5 \le 10$), we obtain $A(4,1) = B_4$ and $A(5,1) = B_5$.
+
+Finally, for part~(3), we fix $l_0 \ge 1$ and $\eta > 0$ and apply~\eqref{eq:Anq-def} at $q = 2$ with $m = l_0$ and tolerance $\eta/2$. On any spanning curve of gonality $\le l_0$ outside the finitely many excluded curves, we pick a degree-$\le l_0$ map $f \colon C \to \PP^1$, enlarge the fixed base so that $f$ and $B$ are defined there, and specialize $t = 2^j$ as above. Since $\deg(R_f + B) \le \chi + 2 l_0$, we obtain
+\[
+  d \le \Bigl(c_{n-1} + \frac{\eta}{2}\Bigr)(\chi + 2 l_0).
+\]
+When $d \ge (c_{n-1} + \eta)\chi$, we see that both $\chi$ and $d$ are bounded above. We deduce finiteness from~\cite[Theorem~5(2)]{Goe26b}.
+\end{proof}
+
+\subsection{Ruling projections in all dimensions}\label{sec:ruling}
+
+To beat $c_l$ strictly for $q \ge 2$ and $l \ge 4$, we single out the one jet-rank pattern reaching $c_l$, where the minimal locus $T$ is birational to a linear ruling bundle over a curve $C$. We cut $T$ with $p - 1$ fixed coordinate hyperplanes to map it onto a spanning $(l+1)$-term curve $\sigma$, and we pair $h(\sigma)$ with the relative log cotangent quotient $Q$ to cancel $h_Q$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ruling}(1)--(2)]
+We take the generic violating sequence of Section~\ref{sec:Anq-proof} on a minimal locus $T$ of dimension $p \ge q$, where $H = h(P) \to \infty$, $S := R_F(P) + \Delta = O(H)$, and $Z(k) = o(H)$. If $p > q$, we already proved slope $\le c_{l-1}$ in Section~\ref{sec:Anq-proof}. If $p = q$ and the coordinate rank obeys $r < n$, we already proved slope $\le c_{l-1} + 1$ in Section~\ref{sec:Anq-proof}.
+
+We may now assume $p = q$ and $r = n$. Inside the scalar jet determinant of~\cite[Appendix~C.3]{Goe26a}, the order-$1$ block contributes $1$. When two or more new rows enter at order $2$, we bound the remaining $l - 2$ orders by $2, 2, 3, \dots, l - 2$, so we get total weight at most $c_{l-1} + 2$. Otherwise, the rank steps begin $1, p, 1$. With $l \ge 4$, a third derivative enters and every first contraction of its symmetric symbol lands in the one-dimensional quadratic space; its first partials are proportional, so up to scalar it is the cube of a single linear form whose square spans that quadratic space. By induction on order with no plateau, we get rank steps $1, p, 1, \dots, 1$ through order $l - 1$. Hence the tangent-plane map has rank-$1$ differential, and we take $C$ to be the normalization of its image.
+
+For the $n$-dimensional sum-zero hyperplane $V$, over $C$ our moving $(p+1)$-plane $U$ has nonzero derivative $U \to V/U$, and its $p$-dimensional kernel $W$ carries the $(p-1)$-dimensional general fibre projectively. Thus we see that $T$ is birational to $\PP(W) \to C$, that $W$ spans $V$ over constants, and that $W \to V/W$ has rank $1$.
+
+We claim that some fixed $(p-1)$-subset $I$ of coordinate indices cuts $\PP(W)$ down to a single point on each general fibre and maps it to a spanning curve in the remaining $l + 1$ coordinates. Given any moving $s$-plane $W'$ ($s \ge 2$) spanning $V'$ with rank-$1$ derivative, we pick a coordinate $x_i$ that is nonzero on its $(s-1)$-dimensional derivative kernel and slice $W'$ by $x_i = 0$. Suppose a constant linear form $y$ on $V'$ vanishes on $W' \cap \{x_i = 0\}$; then $y|_{W'} = f x_i|_{W'}$ for some $f \in k(C)$, and we differentiate along a kernel section $v$ with $x_i(v) \neq 0$. Since $v' \in W'$, the $v'$ terms cancel and give $f' x_i(v) = 0$. Thus $f$ is constant, so $W' \cap \{x_i = 0\}$ still spans the smaller hyperplane with rank-$1$ derivative. By induction down to $s = 1$, we find our fixed $(p-1)$-set $I$ and spanning $(l+1)$-term curve point $\sigma$. By Theorem~\ref{thm:ordinary} on the image curve, we have
+\begin{equation}\label{eq:sigma-curve}
+  h(\sigma) \le b\bigl(R_F(\sigma) + \Delta\bigr) + o(H).
+\end{equation}
+
+On a smooth resolution $(Y, D)$ of the ruling model and reduced coordinate boundary, we set $E := \Omega^1_Y(\log D)$, let $A \subset E$ be the saturated line of base differentials, and put $K := \det E$ and $Q := \det(E/A)^{\vee\vee}$. From our symbol calculation and normality, the divided determinant of~\cite[Appendix~C.3]{Goe26a} maps the hyperplane bundle into $K \otimes A^{c-1} = K^c \otimes Q^{-(c-1)}$. We apply~\eqref{eq:rel-vojta} to $(Y, D)$ and discard the effective residual divisor to find
+\begin{equation}\label{eq:ruling-K}
+  H + (c - 1) h_Q \le c S + o(H).
+\end{equation}
+For any ordered $p$-tuple $J$ of distinct indices, we wedge the $p - 1$ relative logarithmic ratio differences $d\log(y_{j_s}/y_{j_1})$ in $E/A$ to obtain a regular global section $z_J$ of $Q$. Over $k(Y)$, when we divide by $y_i$ the rows span $W$, and cofactor expansion yields
+\[
+  \sigma = \bigl[y_j z_{I j}\bigr]_{j \notin I}, \qquad \sum_k y_k z_{J' k} = 0
+\]
+for every ordered $(p-1)$-tuple $J'$, since repeated-column minors vanish.
+
+Write $M$ for the reduced weight of finite places marked for $\sigma$ yet unmarked for $P$, and put $G := H + h_Q - h(\sigma)$. At a good finite place we scale $y$ to minimum order $0$, take a primitive local frame for $Q$, and set $m_k := \ord y_k \ge 0$ and $u_j := \ord z_{I j} \ge 0$ ($j \notin I$). For the local loss $g := \min_{j \notin I}(m_j + u_j)$, we claim $g \le \sum_{j \notin I} u_j$. That holds at once if any $y_j$ ($j \notin I$) is a unit. Otherwise we set $a := \min_{j \notin I} m_j > 0$, pick $i \in I$ with $m_i = 0$, and use $\sum_k y_k z_{J' k} = 0$ with $J' = (I \setminus \{i\}) \cup \{j\}$ for each $j \notin I$. The $i$-th summand is $\pm y_i z_{I j}$ while every other term has order $\ge a$, so we get $u_j \ge a$ for all $j \notin I$. We pick $j_0 \notin I$ with $m_{j_0} = a$; since $l + 1 \ge 5 \ge 2$, we obtain
+\[
+  g \le a + u_{j_0} \le \sum_{j \notin I} u_j.
+\]
+
+If $P$ has $m_j = 0$ for every $j$ while $\sigma$ is newly marked, the $u_j$ cannot all agree, so we gain $g + 1 \le \sum_{j \notin I} u_j$. At archimedean places we scale by maximum norms and divide minors by a common local bound, so the same bound holds up to $O(1)$. When we sum over all places, we have
+\[
+  G + M \le (l + 1) h_Q + O(1), \qquad G \ge -O(1).
+\]
+Once we substitute $R_F(\sigma) \le R_F(P) + M + O(1)$ and $b \ge 1$ into~\eqref{eq:sigma-curve}, we obtain
+\[
+  H \le b S + \bigl((l + 1)b - 1\bigr) h_Q + o(H).
+\]
+We add $(c - 1)$ times this bound to $((l + 1)b - 1)$ times~\eqref{eq:ruling-K}, cancel $h_Q$, and deduce $H \le U_l(b) S + o(H)$, which proves~\eqref{eq:Anq-ruling}. Since $c_{l-1} + 2 < c_l$ for $l \ge 4$ and $U_l(b) < c_l$ whenever $b < c_l$, we conclude that $A(n, q) = c_l \iff B_l = c_l$ (Figure~\ref{fig:ruling-moving}(a)).
+
+For part~(2), we split one coordinate of an $(l+q)$-term tuple into two nonzero rational multiples summing to $1$. As the ratio varies, these copies sweep out a dense open subset of the $(l+q+1)$-term hyperplane. Given any fixed closed subset of dimension $< q + 1$, a general rational ratio cuts its preimage down to dimension $< q$. Meanwhile, any nondegenerate point rules out only boundedly many ratios through proper subsums using one split coordinate. We pick more good ratios than that bound and take the finite union of pulled-back exceptional sets. This yields $A(l + q - 1, q) \le A(l + q, q + 1)$.
+\end{proof}
+
+\section{Group-theoretic field costs and compact-comparison obstructions}\label{sec:field-costs}
+
+We prove the Galois-tower, bounded-Lie-rank, and tower-functional lower bounds of Theorem~\ref{thm:field-costs}(1) and~(3), and outline the every-degree assembly and compact-comparison obstructions of Theorems~\ref{thm:field-costs}(2),(4) and~\ref{thm:obstructions} (proved in Appendices~\ref{app:groups} and~\ref{app:obstructions}).
+
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{newmid}{RGB}{62,158,98}
+  \definecolor{navy}{RGB}{24,68,122}
+  \definecolor{amber}{RGB}{168,92,16}
+  \definecolor{barred}{RGB}{182,36,36}
+
+  \draw[gray!25, thin] (2.0, 0.85) grid[xstep=2.0, ystep=1.05] (14.0, 5.05);
+
+  \draw[amber, very thick, dashed] (2.0, 0.85) -- (14.0, 5.05);
+  \foreach \x/\y in {2.0/0.85, 6.0/2.25, 10.0/3.65, 14.0/5.05} {
+    \fill[amber] (\x-0.075, \y-0.075) rectangle (\x+0.075, \y+0.075);
+  }
+
+  \draw[navy, ultra thick] (2.0, 0.85) -- (14.0, 2.650);
+  \foreach \x/\y in {2.0/0.85, 6.0/1.450, 10.0/2.050, 14.0/2.650} {
+    \fill[navy] (\x, \y+0.10) -- (\x+0.10, \y) -- (\x, \y-0.10) -- (\x-0.10, \y) -- cycle;
+  }
+
+  \draw[barred!85!black, thick, densely dotted] (2.0, 0.85) -- (14.0, 2.530);
+
+  \draw[newdark, very thick, dash dot] (2.0, 0.85) -- (14.0, 2.425);
+
+  \draw[newmid!90!black, very thick] plot[smooth] coordinates {
+    (2.0, 1.01) (4.0, 1.584) (6.0, 1.925) (8.0, 2.21) (10.0, 2.463) (12.0, 2.70) (14.0, 2.926)
+  };
+  \foreach \x/\y in {2.0/1.01, 6.0/1.925, 10.0/2.463, 14.0/2.926} {
+    \fill[white] (\x, \y) circle (2.5pt);
+    \draw[newmid!90!black, thick] (\x, \y) circle (2.5pt);
+  }
+
+  \draw[black!70, thick] plot[smooth] coordinates {
+    (2.0, 1.01) (4.0, 1.409) (6.0, 1.575) (8.0, 1.68) (10.0, 1.763) (12.0, 1.825) (14.0, 1.876)
+  };
+
+  \node[anchor=south east, fill=white, inner sep=1.5pt, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=amber] at (13.65, 4.92) {General single step: $d$ (slope $1$)};
+  \node[anchor=south east, fill=white, inner sep=1.5pt, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=newmid!85!black] at (13.85, 3.08) {$r u^2$ ($r = d^{1/4}$, Thm.~\ref*{thm:field-costs}(2))};
+  \node[anchor=west, font=\fontsize{5.8}{6.6}\selectfont\bfseries, text=navy] at (14.12, 2.80) {Galois: $d^{3/7}$};
+  \node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont, text=barred!85!black] at (14.12, 2.48) {off ${}^2G_2$: $d^{2/5}$};
+  \node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont, text=newdark] at (14.12, 2.16) {off ${}^2B_2,{}^2F_4$: $d^{3/8}$};
+  \node[anchor=west, font=\fontsize{5.8}{6.6}\selectfont, text=black!75] at (14.12, 1.82) {Solvable: $u^2$};
+
+  \draw[->, thick] (2.0, 0.85) -- (14.25, 0.85);
+  \draw[->, thick] (2.0, 0.85) -- (2.0, 5.25);
+  \foreach \p/\x in {0/2.0, 2/4.0, 4/6.0, 6/8.0, 8/10.0, 10/12.0, 12/14.0} {
+    \draw[thick] (\x, 0.85) -- (\x, 0.72);
+    \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont] at (\x, 0.68) {$10^{\p}$};
+  }
+  \foreach \p/\y in {0/0.85, 3/1.90, 6/2.95, 9/4.00, 12/5.05} {
+    \draw[thick] (2.0, \y) -- (1.86, \y);
+    \node[anchor=east, font=\fontsize{6.0}{6.8}\selectfont] at (1.80, \y) {$10^{\p}$};
+  }
+  \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (8.0, 0.22) {Absolute field degree $d = [F:\QQ]$ (log--log scale)};
+  \node[rotate=90, anchor=south, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (1.05, 2.95) {Field-cost multiplier on $\delta_F$};
+\end{tikzpicture}%
+}
+\caption{Log--log scaling of the group-theoretic field-cost multiplier on $\delta_F$ against absolute degree $d = [F:\QQ]$ in Theorem~\ref{thm:field-costs}: general single step ($d$), universal Galois tower ($d^{3/7}$, sharp for the tower functional via ${}^2 G_2(q)$), refined Galois exclusions ($d^{2/5}$ and $d^{3/8}$), the every-degree $\delta_F$-term multiplier $r u^2$ (illustrated for $r = d^{1/4}$), and solvable closures ($u^2$).}\label{fig:field-costs}
+\end{figure}
+
+\subsection{Galois towers, bounded Lie rank, and the tower lower bound}\label{sec:galois-lie-proof}
+
+To bound~\eqref{eq:Z-tower}, we project permutation actions of finite simple factors along point-stabilizer chains, compare $m(T)$ with $|T|$ via the classification of finite simple groups, and rule out large alternating sections at bounded Lie rank so that we can invoke the Burness--Shalev base-size theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-costs}(1) and~(3)]
+Let $T$ be a nonabelian finite simple group. By simplicity, a minimum-index subgroup gives a faithful action of $T$ on $m(T)$ points, while every faithful action has degree at least $m(T)$. Whenever $T$ occurs as a section of $S_a$, we project a point-stabilizer chain down to $T$ and embed $T$ in $S_a$; hence every nonabelian simple section of $T$ has minimum index at most $m(T)$.
+
+We cut a Galois step of group $T$ along successive point stabilizers in its degree-$m(T)$ action and get step degrees $e > 1$ with $e \le m(T)$ and $\prod e = |T|$. From $\max_{2 \le e \le a} \sqrt{e}/\log e \ll \sqrt{a}/\log(2a)$, we bound the sum $S := \sum' \sqrt{e_i}$ across $T$ by
+\begin{equation}\label{eq:T-sum}
+  \sum_{e \text{ in } T} \sqrt{e} \ll \log|T|\,\frac{\sqrt{m(T)}}{\log(2 m(T))}.
+\end{equation}
+Whenever $m(T) \le C |T|^\beta$ with fixed $\beta > 0$,~\eqref{eq:T-sum} is $O_{\beta, C}(|T|^{\beta/2})$ without any logarithmic loss. We refine a Galois tower to a composition series while keeping prime-cyclic steps separate, so $\prod |T_i| \mid d$. Since $\sum t_i^c \ll_c (\prod t_i)^c$ for integers $t_i \ge 2$ and fixed $c > 0$, we deduce $S \ll d^{\beta/2}$. When we set $M = F$ in~\eqref{eq:Z-tower}, we obtain $Z(F) \ll d^\beta E$.
+
+In Table~\ref{tab:lie-exponents} we list the bounds $m(T) \ll q^a$ and $|T| \gg q^b / c$ across all Lie-type families from the classification of finite simple groups~\cite{GMPS15,Wil09}. For alternating groups we have $m(A_n) = n$, while the finitely many sporadic groups and small parameters go into the implicit constant. We read off from the table that every classical family obeys $a/b \le 3/8$, with the quadratic gap between $a$ and $b$ absorbing the center factor $c$, and that among the exceptional families only ${}^2 B_2$ ($2/5$), ${}^2 F_4$ ($5/13$), and ${}^2 G_2$ ($3/7$) exceed $3/8$. We thus obtain all three Galois-tower exponents in part~(1) (Figure~\ref{fig:field-costs}).
+
+\begin{table}[t!]
+\centering
+\caption{Permutation-degree and order exponents ($m(T) \ll q^a$, $|T| \gg q^b/c$) for finite simple groups of Lie type~\cite{GMPS15,Wil09}. Every classical ratio satisfies $a/b \le 3/8$, and only ${}^2 B_2$ ($2/5$), ${}^2 F_4$ ($5/13$), and ${}^2 G_2$ ($3/7$) exceed $3/8$.}\label{tab:lie-exponents}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Lie-type family} & $a$ & $b$ & $c$ & $\max(a/b)$ \\
+\midrule
+$\PSL_n$ ($n \ge 2$) & $n - 1$ & $n^2 - 1$ & $n$ & $1/3$ \\
+$\PSU_n$ ($n \ge 3$) & $2n - 3$ & $n^2 - 1$ & $n$ & $3/8$ \\
+$\PSp_{2l}$, $\Omega_{2l+1}$ ($l \ge 2$) & $2l - 1$ & $2l^2 + l$ & $2$ & $3/10$ \\
+$\mathrm{P}\Omega^+_{2l},\, \mathrm{P}\Omega^-_{2l}$ ($l \ge 4$) & $2l - 2$ & $2l^2 - l$ & $4$ & $3/14$ \\
+$G_2$, $F_4$, ${}^3 D_4$ & $5,\, 15,\, 9$ & $14,\, 52,\, 28$ & $1$ & $5/14$ \\
+$E_6$, ${}^2 E_6$, $E_7$, $E_8$ & $16,\, 21,\, 27,\, 57$ & $78,\, 78,\, 133,\, 248$ & $3$ & $7/26$ \\
+${}^2 B_2$, ${}^2 G_2$, ${}^2 F_4$ & $2,\, 3,\, 10$ & $5,\, 7,\, 26$ & $1$ & $3/7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We assume next that every nonabelian composition factor of the closure of $F$ is of Lie type of untwisted rank at most $R \ge 1$. Each factor has a projective matrix model in its defining characteristic of dimension $N \ll 1 + R$~\cite{BM16}, and taking preimages we lift projective sections to $\GL_N$. We pick a prime $l \in \{2, 3\}$ distinct from the matrix characteristic and claim that every elementary abelian $l$-section of $\GL_N$ has rank at most $2N$. To check this, we lift to a Sylow $l$-subgroup $P$ of the source and pass to its faithful image over an algebraic closure. Using semisimplicity and inducting on eigenspaces of a nonscalar element that is central modulo scalars, we conjugate $P$ into the monomial group. Its diagonal kernel has $l$-rank at most $N$, while its permutation quotient has order at most $l^{\ord_l(N!)} \le l^N$. We thus have $l$-rank at most $2N$. Since $A_a$ holds an elementary abelian $3$-group of rank $\lfloor a/3 \rfloor$ and an elementary abelian $2$-group of rank at least $\lfloor a/2 \rfloor - 1$, we see that no $A_{6N+6}$ section occurs.
+
+We carry this $A_{6N+6}$-free property to every primitive relative closure in a refinement of $\QQ \subseteq F$. By Burness--Shalev~\cite[Theorem~1]{BS22}, we see that each primitive relative closure has a base of size $O(1 + R)$. In any transitive faithful action of degree $n$ with a base of size $b$, every nonidentity element moves at least $n/b$ letters. Writing $\Delta(L/K) := \delta_L - \delta_K$ and averaging over lower ramification groups in the conductor--discriminant formula, we obtain
+\begin{equation}\label{eq:base-disc}
+  \log[C : K] \le b \log n, \qquad \Delta(C/K) \le b\,\Delta(L/K)
+\end{equation}
+for the Galois closure $C$ of $L/K$.
+
+We let $M$ be the compositum of these primitive relative closures. Then $u_M \ll (1 + R) u$ and $E_M \ll (1 + R) E$. Every nonabelian simple factor of $M$ is a section of an original factor and therefore has minimum index at most $r$. From~\eqref{eq:T-sum}, we have $S \ll u_M \sqrt{r}/\log(2r)$. Substituting into~\eqref{eq:Z-tower}, we obtain
+\[
+  Z(F) \ll (1 + R)^3 \frac{r u^2}{\log^2(2r)} E.
+\]
+For a single simple closure $T$ of rank $\le R$, we read $\log|T| \ll_R \log(2 m(T))$ from Table~\ref{tab:lie-exponents}. We thus have $u_M + S \ll_R \sqrt{m(T)}$ and $Z(F) \ll_R m(T) E$.
+
+For part~(3), we let $M \supseteq F$ carry any tower in~\eqref{eq:Z-tower} and set $a := \max(\{1\} \cup \{e_i\})$ over all non-prime-cyclic steps. Passing to normal closures step by step, we embed each kernel into a product of conjugates of cyclic groups or subgroups of $S_a$, so every nonabelian composition factor of the normal closure of $M$ (and hence of $F$) is a section of $S_a$. We therefore have $r \le \max(5, a)$, and $S^2 \ge r$ whenever $r > 5$. Since $u_M \ge u$ and $E_M \ge E$, we obtain $(u_M + S)^2 E_M \gg (u^2 + r) E$. Along small Ree fields ${}^2 G_2(q)$, where $m(T) = q^3 + 1$ and $|T| = q^3(q^3+1)(q-1)$, we see that no uniform exponent below $3/7$ holds in~\eqref{eq:Z-tower}.
+\end{proof}
+
+\subsection{Every-degree assembly and compact-comparison obstructions}\label{sec:obstructions-summary}
+
+To drop the rank factor in Theorem~\ref{thm:field-costs}(2), in Appendix~\ref{app:groups} we combine the primitive-group theorem of Liebeck--Saxl~\cite{LS91,Mar23,Kiv18} and Grohe--Neuen--Schweitzer~\cite{GNS18} with an ordered-subset-product field whose discriminant ratio obeys $\Delta(M/K) \le 2\Delta(L/K)$ as $k$ grows. Putting these fields together across primitive steps, we obtain $\log[M:\QQ] \ll u v$ and $\delta_M \le 3\delta_F$, and we thus deduce~\eqref{eq:Z-every-degree}. In Appendix~\ref{app:groups} we also prove the radical-generator bound and the special-action bounds for $\PSL_2(q)$ and $S_m/A_m$ in Theorem~\ref{thm:field-costs}(4).
+
+In Appendix~\ref{app:obstructions} we prove the three compact-comparison walls of Theorem~\ref{thm:obstructions}. Using the zero Taylor column of~\cite[Appendix~C]{V}, we have
+\[
+  h(1:z) \le \frac{9}{2}\frac{h_0}{k_0}
+\]
+for every amplification degree $T$. Next, we write integers of a cyclotomic field $K \supseteq \QQ(\mu_{8f})$ via anchored $\OO_{K_0}$-arrays and convolve them with the quadratic Gauss sum $g$ ($g^2 = \pm f$). We obtain a lower bound $\gg (\log f)/(bc)$ on the log house of helper lists modulo $l^s$, and we deduce the $\exp(390 X)$ wall over arbitrarily large cyclotomic fields. On the lifted surface $Y$ of~\cite[\S3.1]{Goe26a}, we test the quadratic family $x^2 - (P^2 + 2)x + 1 = 0$ and verify that adding separate worst-case selection and compact costs never reaches slope $2$.
+\section{Relative Szpiro, Faltings heights, and Diophantine applications}\label{sec:szpiro}
+
+In this section we prove Theorem~\ref{thm:szpiro}(1)--(2) directly on the $j$-line without passing to torsion fields, and we deduce Theorem~\ref{thm:diophantine} from~\eqref{eq:rel-vojta} and Lemma~\ref{lem:rel-disc-theta}. We defer the explicit endpoint families for Theorem~\ref{thm:szpiro}(3), together with the pairwise-gcd and Catalan--Pillai proofs and counterexamples of Theorem~\ref{thm:diophantine}(2)--(3), to Appendix~\ref{app:szpiro-endpoints}.
+
+\subsection{Relative Szpiro and Faltings heights on the \texorpdfstring{$j$}{j}-line}\label{sec:szpiro-proof}
+
+Since passing to a $2$-torsion field doubles the ramification weight, we stay on the base field and apply the three-marked line bound directly to $x = j(E)/1728$, using a local Weierstrass bound at every finite place away from $6$.
+
+\begin{lemma}[Local Weierstrass valuation bound]\label{lem:szpiro-local}
+Let $E/F$ be an elliptic curve with $j(E) \notin \{0, 1728\}$. At a finite place $v$ of $F$, take a local minimal Weierstrass model with integer valuations $a := \ord_v c_4$, $b := \ord_v c_6$, $c := \ord_v \Delta_{\min}$, and conductor exponent $f$. Put $A_v := 3a$, $B_v := 2b$, $L_v := c + \ord_v(1728)$, and $t_v := \min(A_v, B_v, L_v)$, and let $r_v \in \{0, 1\}$ indicate whether $A_v, B_v, L_v$ are not all equal. For every $v \nmid 6$, we have
+\begin{equation}\label{eq:szpiro-local}
+  r_v + t_v \le a + b + f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+When $t_v = 0$ and $r_v = 1$, we have $a > 0$, $b > 0$, or bad reduction ($f \ge 1$). When $t_v > 0$, we have both $a > 0$ and $c > 0$, so $E$ has additive reduction and $f = 2$~\cite{Sil09}. By minimality we have $t_v < 12$, since if $a \ge 4$ and $b \ge 6$ we rescale the short model by a uniformizer in weights $4, 6$. For every integer $1 \le t < 12$, we check $\lceil t/3 \rceil + \lceil t/2 \rceil \ge t - 1$, and we therefore obtain $a + b + 2 \ge t_v + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:szpiro}(1)--(2)]
+We treat places $v \mid 6$ first, where the short Weierstrass model has coefficients $-c_4/48$ and $-c_6/864$. If $a \ge 4 + \ord_v(48)$ and $b \ge 6 + \ord_v(864)$, we divide by the fourth and sixth powers of a uniformizer and lower the discriminant against minimality. We therefore have $t_v \ll 1 + \ord_v(6)$, and these places add only $O(1)$ to the weighted sum regardless of ramification. By the same short-model bound we settle $j(E) \in \{0, 1728\}$: above $6$ we have $c \ll 1 + \ord_v(6)$, and at every bad place $v \nmid 6$ we have $c < 12$ with $f = 2$, which gives~\eqref{eq:szpiro-global}.
+
+When $j(E) \notin \{0, 1728\}$, we set $x := j(E)/1728$. From $c_4^3 - c_6^2 = 1728 \Delta_{\min}$, the quantities $A_v, B_v, L_v$ in Lemma~\ref{lem:szpiro-local} give the orders of $x, x - 1, 1$ prior to common scaling, and $r_v = 1$ occurs whenever $x$ meets $\{0, 1, \infty\}$ at $v$. With weights $\omega_v = (\log N v)/D_F$, we put $T := \sum_v \omega_v t_v$ and $H^* := h(x) + T$. By the product formula for $x$ and $x - 1$, we get
+\[
+  \sum_v \omega_v A_v \le H^*, \qquad
+  \sum_v \omega_v B_v \le H^* + \log 2, \qquad
+  \sum_v \omega_v L_v \le H^*.
+\]
+Since the third sum minus $T$ equals the finite part of $h(x)$ and $1728$ adds $O(1)$ at infinity and above $2, 3$, we find $H^* = H(E) + O(1)$. Also $h(j(E)) \le H(E)$, since $a \ge 0$.
+
+When we sum~\eqref{eq:szpiro-local} over finite places $v$, we get
+\[
+  R_F(x) + T \le \frac{1}{3}\sum_v \omega_v A_v + \frac{1}{2}\sum_v \omega_v B_v + C(E) + O(1)
+  \le \frac{5}{6} H^* + C(E) + O(1).
+\]
+We now apply the relative three-marked line bound~\cite[Theorem~4]{Goe26a} with small $\eta > 0$ and discriminant slope $b_0$ ($b_0 = 1$ globally, $b_0 = 1/2$ generically on $\Sym^m\PP^1$ for $m \ge 2$, and $b_0 = \min(1, m/(2n))$ on a fixed $n$-dimensional locus) and obtain
+\[
+  H^* \le (1 + \eta)\Bigl(\frac{5}{6} H^* + C(E) + b_0 \Delta\Bigr) + O_{m,\eta}(Z(k)).
+\]
+Once we subtract $\frac{5}{6}(1+\eta) H^*$, we are left with the factor $6(1+\eta)/(1 - 5\eta)$. Choosing $\eta \le \varepsilon/(36 + 5\varepsilon)$, we deduce~\eqref{eq:szpiro-global} and~\eqref{eq:szpiro-generic} for $H(E)$, $D(E)$, and $h(j(E))$.
+
+To pass to Faltings heights, we choose $\tau_\sigma$ in the standard fundamental domain with $j(\tau_\sigma) = \sigma j(E)$ and put $y_\sigma := \operatorname{Im}\tau_\sigma$. By the modular discriminant formula~\cite[\S2]{Lob17},
+\[
+  12 h_{\mathrm{Falt}}(E/F) = H(E) - \frac{6}{D_F}\sum_\sigma \log y_\sigma + O(1), \qquad
+  12 h_{\mathrm{st}}(E) = h(j(E)) - \frac{6}{D_F}\sum_\sigma \log y_\sigma + O(1).
+\]
+Since $y_\sigma \ge \sqrt{3}/2$ and $y_\sigma \ll 1 + \log^+|\sigma j(E)|$, Jensen's inequality bounds six times the average of $\log y_\sigma$ by $6\log(1 + h(j(E))) + O(1)$. We fold this logarithmic error into $\varepsilon$ and complete~\eqref{eq:szpiro-global} and~\eqref{eq:szpiro-generic} for $12 h_{\mathrm{Falt}}(E/F)$ and $12 h_{\mathrm{st}}(E)$.
+\end{proof}
+
+\subsection{Uniform Diophantine applications}\label{sec:diophantine}
+
+Before proving Theorem~\ref{thm:diophantine}, we bound the relative root discriminant generated by an algebraic number of bounded degree over $k$; we use this lemma to remove $\Delta$ from asymptotic Fermat, pairwise-gcd, and Catalan--Pillai exponents.
+
+\begin{lemma}[Relative discriminant of a bounded-degree generator]\label{lem:rel-disc-theta}
+Let $L = k(\theta)$ be a finite extension of number fields of degree $[L:k] \le m$. Then
+\begin{equation}\label{eq:rel-disc-theta}
+  \delta_L - \delta_k \ll_m 1 + h(\theta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each place of $k$ above a rational prime $> m$, we pick a residue point missed by $\theta$ and send it to infinity via a locally integral fractional linear map. The minimal binary form of $\theta$ then becomes monic, and we bound the local maximal-order discriminant by its discriminant. Above primes $\le m$ we get at most $O_m(1)$ from the local different bound. We sum twice the pairwise determinant orders of locally primitive conjugate pairs $[1:\theta_i]$ over finite places and apply the product formula to $\theta_i - \theta_j$, obtaining~\eqref{eq:rel-disc-theta}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diophantine}]
+\emph{Part~(1): Moving superelliptic curves and Hall.}
+On a fixed smooth projective curve $C/K$ of genus $g \ge 2$, we apply~\eqref{eq:rel-vojta} with $D = \emptyset$ and fold $\varepsilon h_A$ into $h_{K_C}$ to obtain
+\[
+  h_{K_C}(P) \le (1 + \varepsilon)\Delta + O(Z(k)).
+\]
+For any reduced divisor $D$ with $2g - 2 + \deg D > 0$, we run the same step on $S$-integral points and obtain
+\[
+  h_{K_C + D}(P) \le (1 + \varepsilon)\bigl(s(S) + \Delta\bigr) + O(Z(k)).
+\]
+
+For moving squarefree polynomials $f \in F[X]$ of degree $b \ge 1$ in $y^l = f(x)$, over $\QQ$ we restrict to the open locus where the leading coefficient and discriminant of $f$ are both nonzero, and we run Noetherian induction on its integral closed subvarieties $T$. On a smooth dense open of $T$, Eisenstein's criterion at a simple root shows us that the generic curve is smooth, projective, and geometrically integral. With $s := \gcd(l, b)$ and $D_\infty$ the reduced divisor at infinity, we have $\operatorname{div}(y) = \sum_{\text{roots}} P_i - (b/s) D_\infty$, and Riemann--Hurwitz yields
+\[
+  K_{\mathrm{curve}} + D_\infty \sim_\QQ a_{\mathrm{int}}\, x^*\OO(1), \qquad
+  K_{\mathrm{curve}} \sim_\QQ a_{\mathrm{proj}}\, x^*\OO(1).
+\]
+
+On a smooth projective model $Z$ of the total space resolving both the base map to a projective model of $T$ and the $x$-map, we set $B$ to be the strict normal crossings transform of the reduced horizontal divisor at infinity in the integral case, and we set $B = \emptyset$ in the projective case. Once we spread the generic isomorphism and linear equivalence over a dense open of $T$, we bound all vertical error divisors by base sections. Since $l h(y) \le b h(x) + h_f + \log(b + 1)$, we obtain
+\[
+  h_{K_Z + B}(P) = a\, h(x) + O_T(1 + h_f), \qquad
+  h_{A_Z}(P) \ll_T 1 + h_f + h(x)
+\]
+for $a = a_{\mathrm{int}}$ or $a_{\mathrm{proj}}$, while $N_F(B, P) \le s(S) + O_T(1)$ in the integral case.
+
+By~\eqref{eq:rel-vojta} on $Z$ with small tolerance, our bound holds off a proper closed subset of $Z$. Since fibres have dimension $1$, every component dominating $T$ is generically finite over $T$. The resulting polynomial relation for $x$ over $T$ yields $h(x) \ll_T 1 + h_f$ off a proper closed subset of $T$. On nondominant components and the excluded base locus, we repeat Noetherian induction and adjoin fixed splitting fields $K'$ at cost $O_{K'}(Z(k))$ and $O_{K'}(1)$ on $\Delta$. For fixed $(b, l, m, \varepsilon)$ only finitely many strata occur, so our constant is independent of $f$.
+
+For Hall's bound on $c = x^3 - y^2 \neq 0$ with $S$-integral $x, y$ (with $x = 0$ or $y = 0$ immediate), we set $t := x^3/c$, so $t - 1 = y^2/c$. At each $v \notin S$, we write $a, b, C \ge 0$ for the orders of $x, y, c$, set $T_v := \min(3a, 2b, C)$, and let $r_v \in \{0, 1\}$ mark contact with $\{0, 1, \infty\}$. We check that $\lceil T_v/3 \rceil + \lceil T_v/2 \rceil + \lceil T_v/6 \rceil \ge T_v$, with strict inequality unless $6 \mid T_v$, where contact raises one order strictly. We therefore have
+\[
+  r_v + T_v \le a + b + \lceil C/6 \rceil.
+\]
+We put $H := h(t) + \sum_{v \notin S} \omega_v T_v$ and $U := \sum_{v \notin S} \omega_v C$; then $3\sum_{v \notin S} \omega_v a \le H$, $2\sum_{v \notin S} \omega_v b \le H + \log 2$, $U \le H$, and $\max(3h(x), 2h(y)) \le H + h(c) - U + \log 2$ (saving $C - T_v$ at poles of $t$ outside $S$). We apply~\cite[Theorem~4]{Goe26a} to $t$ and absorb $5H/6$ to obtain
+\[
+  H \le (6 + \varepsilon)\Bigl(s(S) + \Delta + \sum_{v \notin S} \omega_v \lceil C/6 \rceil\Bigr) + O_{m,\varepsilon}(Z(k)).
+\]
+Since $6\lceil C/6 \rceil - C \le 5\,\mathbf{1}_{6 \nmid C}$ and $\sum \omega_v \lceil C/6 \rceil \le h(c)$, we deduce Hall's bound.
+
+\smallskip
+\noindent\emph{Part~(2): Generalized and $\Delta$-free asymptotic Fermat.}
+For $A x^p + B y^q = C z^r$ with $\sigma = 1/p + 1/q + 1/r < 1$, away from $S$ every positive order left after subtracting the local minimum is at least the matching exponent, so we have $R_F(A x^p / (C z^r)) \le \sigma H + s(S)$. Since $1 - \sigma \ge 1/42$ uniformly (reached at $(2,3,7)$), we apply~\cite[Theorem~4]{Goe26a} with tolerance $\eta \le \varepsilon/(42 + 41\varepsilon)$ and obtain
+\[
+  (1 - \sigma) H \le (1 + \varepsilon)\bigl(s(S) + \Delta\bigr) + O_{m,\varepsilon}(Z(k)).
+\]
+
+For equal exponent $n \ge 4$, we write $P := [x:y:z]$ and $h_c := h([A:B:C])$, and we let $S$ be the places where the coefficient orders are not all equal. Then we have $s(S) \le 3 h_c$ and $n h(P) \le H + 2 h_c$, giving $n h(P) \ll_m Z(k) + h_c + \Delta$. To drop $\Delta$, we replace $F$ by $L := k(P, [A:B:C])$ of degree $[L:k] \le m$ and pick a primitive element $\theta$ as a bounded-integer linear sum of $x/z, y/z, A/C, B/C$. We then have $h(\theta) \ll_m 1 + h(P) + h_c$, and by Lemma~\ref{lem:rel-disc-theta} we obtain $\delta_L - \delta_k \ll_m 1 + h(P) + h_c$.
+
+Working over $L$, we have $n h(P) \ll_m Z(k) + h_c + h(P)$, and for large $n$ we fold $O_m(h(P))$ into the left-hand side to get $n h(P) \ll_m Z(k) + h_c$. On each non-torsion solution, we use Amoroso--Zannier~\cite{AZ00} (for abelian $k$) and Voutier~\cite{Vou96} (for general $k$) to get $h(P) \gg_m 1/B(k)$, and we deduce $n \ll_m B(k)(Z(k) + h_c)$. We give the pairwise-gcd proof and counterexamples in Appendix~\ref{app:szpiro-endpoints}.
+
+\smallskip
+\noindent\emph{Part~(3): Catalan--Pillai and moving Thue--Mahler.}
+We prove Catalan--Pillai and its quadratic sharp family in Appendix~\ref{app:szpiro-endpoints}. For a varying squarefree binary form $G$ of degree $b \ge 3$ over $F$, we run the Noetherian induction of Part~(1) over the projective coefficient strata of $G$. Over a smooth open subset of each stratum, we resolve $\PP^b \times \PP^1$ along the reduced universal locus $G = 0$ and let $B$ be its horizontal strict normal crossings transform, so on the generic fibre $K + B$ restricts to $\OO(b - 2)$. Outside finitely many fixed primes, we therefore have
+\[
+  h_{K + B}(P) = (b - 2) h(P) + O(1 + h_G), \qquad N_F(B, P) \le s(S) + O(1).
+\]
+We apply~\eqref{eq:rel-vojta} and descend along generically finite dominating exceptional sets and lower strata, proving the uniform Thue--Mahler bound.
+
+\smallskip
+\noindent\emph{Part~(4): Abelian varieties, varying elliptic points, and modular/Belyi curves.}
+On any fixed log general type pair $(X, D)$, we pick an ample divisor $A$ and rational $a > 0$ so that $K_X + D - a A$ is big. Omitting a section divisor and applying~\eqref{eq:rel-vojta}, we obtain
+\[
+  (a - \varepsilon) h_A(P) \le N_F(D, P) + \Delta + O(Z(k))
+\]
+outside a proper closed subset. Now let $X \subseteq A_0$ be a closed subvariety of a fixed abelian variety. Kawamata's structure theorem~\cite{Kaw80} tells us that $\Sp(X)$ is closed and proper on general-type components, and every irreducible component with finite stabilizer has a smooth projective model with big canonical bundle~\cite[Theorem~5.16]{Voj99}. Applying our log general type bound on that model and recursing on proper exceptional loci and the singular set, we obtain $\hhat(P) \ll_X Z(k) + \Delta$ off $\Sp(X)$. Next consider an effective ample divisor $D \subset A_0$. No positive-dimensional complete translate misses an ample divisor, so any irreducible $T \subseteq A_0$ outside $D$ has $T \setminus D$ with trivial connected stabilizer. By~\cite[Theorem~5.16(c)]{Voj99}, $(T, D|_T)$ is of log general type, and the same step gives us $\hhat(P) \ll_{A_0,D} Z(k) + \Delta + N_F(D, P)$ on all of $(A_0 \setminus D)(F)$.
+
+Let $E/F$ be any elliptic curve and $P \in E(F) \setminus \{O\}$. We complete the square in a Weierstrass model with cubic roots $e_1, e_2, e_3$ and adjoin the splitting field together with $\sqrt{e_2 - e_1}$, getting an extension $L/F$ of degree at most $12$. Setting $u := (x - e_1)/(e_2 - e_1)$ and $\lambda := (e_3 - e_1)/(e_2 - e_1)$, we put $E_L$ in Legendre form $v^2 = u(u - 1)(u - \lambda)$ with $h(\lambda) = h(j(E))/6 + O(1)$. At every good odd place of $F$, the cubic stays separable on a local minimal model, so $L/F$ is unramified there and $u$ stays integral unless $P$ reduces to $O$. Letting $S'$ consist of the places of $L$ above $2$, the bad primes, and the support of $R_O(P)$, we have by tameness above primes $> 12$ that
+\[
+  s_L(S') + \delta_L - \delta_F \le R_O(P) + R_{\mathrm{bad}} + O(1).
+\]
+Applying Part~(1) to the Legendre cubic over $L$ with degree bound $12 m$, we obtain
+\[
+  \Bigl(\frac{1}{2} - \varepsilon\Bigr) h(u) \le R_O(P) + R_{\mathrm{bad}} + \Delta + O_{m,\varepsilon}\bigl(1 + h(j(E)) + Z(k)\bigr).
+\]
+In the $u$-coordinate, doubling is $(u^2 - \lambda)^2/(4 u(u-1)(u-\lambda))$ of degree $4$ and height $O(1 + h(\lambda))$. Iterating $h(u(2P)) \le 4 h(u(P)) + O(1 + h(\lambda))$, we obtain $\hhat_E(P) \le (1 + \varepsilon)(R_O(P) + R_{\mathrm{bad}} + \Delta) + O_{m,\varepsilon}(1 + h(j(E)) + Z(k))$, and by Theorem~\ref{thm:szpiro} we deduce the conductor bound.
+
+Finally, for a fixed curve $C/K$ with a finite map $f \colon C \to \PP^1$ of degree $d$ and a reduced divisor $D$ of degree $s$ with $2g - 2 + s > 0$, comparing degrees on $C$ and applying~\eqref{eq:rel-vojta} we obtain
+\[
+  \Bigl(\frac{2g - 2 + s}{d} - \varepsilon\Bigr)h\bigl(f(P)\bigr) \le N_F(D, P) + \Delta + O(Z(k))
+\]
+outside $D$. For a Belyi map over $\{0, 1, \infty\}$, we have $2g - 2 + s = d$ by Riemann--Hurwitz. On a fixed smooth modular curve with $f = j$ and cusps $D$, we read $(2g - 2 + s)/d = 1/6 - e_2/(2d) - 2 e_3/(3d)$ from the genus formula~\cite{DS05} (where $e_2, e_3$ count elliptic points of orders $2, 3$), and in the torsion-free case we therefore obtain $h(j(P)) \le (6 + \varepsilon)(s(S) + \Delta) + O(Z(k))$.
+\end{proof}
+
+\section{Simultaneous sharpness for moving polynomial values and factorials}\label{sec:moving}
+
+In this section we prove Theorem~\ref{thm:moving}(1) and~(3). We expand $T^{d(d+1)-1}$ in powers of a generic monic degree-$d$ polynomial $x(T)$ to build primitive degree-$d$ polynomials whose values at prime powers $T = U^j$ are pure powers of $U$. This shows that the coefficient cost $d$ in~\eqref{eq:moving-upper} is sharp over $\QQ$ with $S = \emptyset$. We defer the dominant family and simultaneous sharpness of $(d, (1 - d)/2)$ on $\Sym^m(\PP^1 \times \PP^d)$ (Theorem~\ref{thm:moving}(2), Figure~\ref{fig:ruling-moving}(b)) to Appendix~\ref{app:moving}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moving}(1) and~(3)]
+\emph{Part~(1): Sharpness of cost $d$ over $\QQ$ with $S = \emptyset$.}
+We fix $d \ge 2$ and set $N := d(d + 1) - 1$. For integral parameters $a_1, \dots, a_{d-1}, w \in \ZZ$, we write
+\[
+  x(T) := T^d + \sum_{s=1}^{d-1} a_s T^{d-s} + w.
+\]
+Dividing $T^N$ repeatedly by $x(T)$, we expand $T^N$ with integral polynomials $f_0(T), \dots, f_d(T)$ of degree at most $d - 1$:
+\begin{equation}\label{eq:monic-expand}
+  T^N = f_T\bigl(x(T)\bigr), \qquad f_T(X) = \sum_{j=0}^d f_j(T) X^j, \qquad \deg f_j \le d - 1.
+\end{equation}
+Since every term with $j < d$ has $T$-degree at most $d(d - 1) + (d - 1) = d^2 - 1 < N$, we see that the top term $f_d(T)$ is monic of degree $d - 1$. At $d = 2$ and $x(T) = T^2 - T$, we have $T^5 = (T + 2)x(T)^2 + (3T + 1)x(T) + T$.
+
+We claim that $(a_1, \dots, a_{d-1}, w, T) \mapsto (x(T), [f_T])$ is dominant onto $\PP^1 \times \PP^d$. At $T = 0$, $f_{T=0}(X)$ vanishes at $X = w$, so the image meets the irreducible locus $f(w) = 0$. Expanding the polynomial quotient of $T^N$ by $x(T) - X$ at infinity in powers of $X - w$, we read off the coefficient of $(X - w)^j$ in $f_{T=0}(X)$ as
+\begin{equation}\label{eq:T0-coeff}
+  [s^{N - d j}]\,(1 + a_1 s + \dots + a_{d-1} s^{d-1})^{-j} \qquad (1 \le j \le d).
+\end{equation}
+At $a_{d-1} = -1$ and $a_1 = \dots = a_{d-2} = 0$, we evaluate~\eqref{eq:T0-coeff}. Since $N - d j \equiv 1 - j \pmod{d - 1}$, only $j = 1$ and $j = d$ survive, with powers $(-a_{d-1})^{d+1}$ and $(-a_{d-1})^1$ whose ratio varies to first order in $a_{d-1}$. For $2 \le j \le d - 1$, $N - d j - (d - j)$ is a nonnegative multiple of $d - 1$, so the derivative in $a_{d-j}$ is nonzero in row $j$ alone. Projective rank is thus $d - 1$ on every fibre over $w$, and varying $w$ fills $f(w) = 0$. Since the image is irreducible and escapes that locus by~\eqref{eq:monic-expand}, we see that it dominates $\PP^1 \times \PP^d$.
+
+Given any proper closed excluded set (enlarged to hold degree drop and nonsquarefree forms), we pick integral values $(a_1, \dots, a_{d-1}, w)$ so that the $T$-line escapes that set and $f_{T=0} \not\equiv 0$ by~\eqref{eq:T0-coeff}. We pick a prime $U$ with $f_{T=0} \bmod U \neq 0$ and put $T := U^j$ ($j \to \infty$). At $T = U^j$, we check that $(f_0(T), \dots, f_d(T))$ is primitive: any prime dividing its content divides $T^N = U^{jN}$, yet at $U$ it reduces to the nonzero vector $f_{T=0} \bmod U$. The value $f_T(x(T)) = U^{jN}$ is supported at $U$ alone with order $j N$, so we may take $l = j N$ and $S = \emptyset$. For all large $j$, we miss the excluded set, and since $f_d$ is monic and $f_T$ is primitive we have
+\[
+  h\bigl(x(T)\bigr) = d \log T + O(1), \qquad H = (d - 1) \log T + O(1).
+\]
+Comparing $(d(1 - c) - 1 - \eta) h(x)$ with $(d + c + \eta) H$ as $c = 1/(jN) \to 0$ and $\eta \to 0$, we see that the limiting weight on $H$ is at least $d$.
+
+\smallskip
+\noindent\emph{Part~(3): Relative factorials and Brocard.}
+We take an integral $x \in F$, a squarefree $f$ of degree $d \ge 2$, and $f(x) = a M$ with $a \in F^\times$, $M = \prod_{j=1}^t N_j!$ ($N_j \ge 1$), $N = \max N_j$, $L = \log M$, and $H_0 = h_{\mathrm{aff}}(f) + h(a)$. Using Chebyshev's bound $\sum_{p \le N} \log p = O(N)$ and the product formula for $a$ and the content of $f$, we see that the support of the primitive value $f(x)$ has normalized weight $O(N + H_0 + 1)$, and we have $L \le d h(x) + H_0 + \log(d + 1)$. Applying the exception-free moving-polynomial bound of~\cite[\S6.2]{Goe26a} at $c = 0$, we obtain
+\[
+  \frac{d - 1 - \eta}{d}\, L \le \Delta + O_{m,d,\eta}\bigl(N + H_0 + Z(k)\bigr)
+\]
+uniformly in $t$. Since $L \ge \log N!$, we absorb $N = o(L)$ into $\eta$ and obtain $L \ll \Delta + H_0 + Z(k)$, with the same bound for $h(x)$ (compare~\cite{Ove93,Luc02,Nov25}). In Brocard's equation $N! + 1 = x^2$ over $k = \QQ$ ($d = 2$), we deduce $\Delta \ge (1/2 - o(1))\log N!$. Conversely, we adjoin $\sqrt{N! + 1}$ to get a quadratic field $F/\QQ$ with $\Delta \le (\log(N! + 1) + \log 4)/2$, so this relative discriminant wall is sharp.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Tracking $\Delta$ separately from $Z(k)$ yields sharper constants than fixed-base estimates can see. On elliptic curves it cuts the generic discriminant slope in half, from $6$ to $3$; in asymptotic Fermat and Catalan--Pillai equations it removes $\Delta$ altogether; for general number fields it gets within $O(u^3)$ of the tower-functional lower bound; and on sum hyperplanes it links higher-dimensional slopes straight to spanning curves. Three natural questions stay open.
+
+\begin{question}[Seven-term tangent surfaces with at most five stationary positions]
+Theorem~\ref{thm:ruling}(3) settles every seven-term cone, every strict-normal-crossings tangent ruling, and every tangent ruling with six stationary positions down to $B_6$. Does $A(6, 1) = B_6$ also hold on the remaining tangent surfaces where cross-ratios vary and at most five positions stay stationary?
+\end{question}
+
+\begin{question}[Closing the $O(u^3)$ gap and beating the tower functional]
+Our general-degree bound $Z(F) \ll \min\{d E_F,\, r u^2(\delta_F + u\log 2r)\}$ (Theorem~\ref{thm:field-costs}(2)--(3)) sits within $O(u^3)$ of the tower floor $(u^2 + r) E_F$. Can a direct arithmetic presentation sidestep the $\sqrt{e_i}$ functional, either giving a sublinear bound in $d$ for $S_d$ fields or beating $3/7$ for the small Ree families?
+\end{question}
+
+\begin{question}[Fixed-multiplicity sharpness for moving polynomials]
+Theorem~\ref{thm:moving}(1)--(2) shows that $(d, (1 - d)/2)$ in~\eqref{eq:moving-upper} is simultaneously sharp as $l \to \infty$. When $l \ge 2$ is fixed---for instance squarefull values ($l = 2$, $d \ge 3$)---is the weight $d + 1/l$ on $H(f)$ already sharp?
+\end{question}
+\appendix
+
+\section{Seven-term cones, tangent rulings, and six stationary positions}\label{app:seven-term}
+
+In this appendix we prove Theorem~\ref{thm:ruling}(3), ruling out every cone, every strict-normal-crossings tangent ruling, and every tangent ruling with six stationary positions (even with arbitrary base points) on the seven-term sum hyperplane $X \simeq \PP^5$.
+
+\subsection{Setup and cone eliminations}\label{app:cones}
+
+We set $b := B_5$ and $U(b) := (69 b - 10)/(6 b + 8)$. From Theorems~\ref{thm:ordinary} and~\ref{thm:ruling}(1), we have $B_6 \le A(6, 1) \le \max(B_6, U(B_5))$ (with $U(7) = 473/50$ at $B_5 = 7$). Since $B_6 \ge 9$, any counterexample to $A(6, 1) = B_6$ arises from a generic sequence on a fixed spanning surface $T \subset X \simeq \PP^5$ whose tangent planes move in a curve $C$, with $H = h(P) \to \infty$, $Z(k) = o(H)$, $S := R_F(P) + \Delta$, and
+\[
+  \lim \frac{S}{H} < \frac{1}{B_6} \le \frac{1}{9}.
+\]
+
+As in Section~\ref{sec:ruling}, we take the kernel $W$ of the tangent-plane derivative $U \to V/U$ over $C$. It is a moving $2$-plane, and $T$ is birational to $\PP(W) \to C$. The derivative $W \to V/W$ has rank $1$ with a line kernel (the focal point $e$ on each ruling). If $e$ is constant we get a cone; otherwise $e$ traces a focal curve spanning $\PP^5$ whose tangent lines are the rulings. In either case, in a ruling frame $f = e + t a$ with base parameter $z$, all derivatives at orders $2, 3, 4$ have pure $dz$-power symbols. We resolve the ruling bundle and reduced coordinate boundary to $(Y, D)$ with $E := \Omega^1_Y(\log D)$, $K := \det E$, $A \subset E$ the saturated base line, and $Q := (E/A)^{\vee\vee}$. Let $J$ be the effective residual divisor of the divided determinant into $K \otimes A^9 \otimes L^{-1} = K^{10} \otimes Q^{-9} \otimes L^{-1}$. Applying~\eqref{eq:rel-vojta}, we obtain
+\begin{equation}\label{eq:seven-K}
+  H + 9 h_Q + h_J = 10 h_K + O(1) \le 10 S + o(H),
+\end{equation}
+and we have $h_Q \ge -O(1)$ since the images of $d\log(f_i/f_j)$ generate $Q$ generically. On a counterexample, we therefore have $9 h_Q + h_J < H/9 + o(H)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ruling}(3) for cones]
+We let $p$ be the cone vertex, $I$ its support, and $k_0 := |I|$ (we have $k_0 \ge 2$ since $p \in X$).
+
+\smallskip
+\noindent\emph{Case 1: Support $k_0 = 2$.}
+Up to scale, we write the two nonzero vertex entries as $1$ and $-1$. Adding those two coordinates of $P$ into $U$ and projecting from $p$, we obtain a spanning curve $C_0$ in the six-term hyperplane of degree $d_0$, mark set $B_0$, and log degree $\chi_0$. Letting $u$ be the first split coordinate divided by $U$, we see that our surface is birational to $C_0 \times \PP^1$ with $P = [x_1 : \dots : x_5 : u U : (1 - u) U]$. We let $T_0$ be the height of a degree-$1$ divisor on $C_0$ and $M$ the reduced weight of good primes marked on $(C_0, B_0) \times (\PP^1, \{0, 1, \infty\})$ yet unmarked for $P$. Applying~\eqref{eq:rel-vojta} on the product, we have
+\[
+  \chi_0 T_0 + h(u) \le S + M + o(H).
+\]
+At any prime counted by $M$, we scale $(x_1, \dots, x_5, U)$ to minimum order $0$. Since $U = -\sum x_i$, at least one $x_i$ is a unit, so if $P$ is unmarked all seven entries must have order $0$. We therefore see that $U$ vanishes while $u$ has a pole of that same order, saving at least $1$ full order from $H \le d_0 T_0 + h(u) + o(H)$. Thus we have $H \le d_0 T_0 + h(u) - M + o(H)$ and $h(u) - M \ge 0$, and we deduce $H \le \max(1, d_0/\chi_0) S + o(H) \le B_6 S + o(H)$~\cite[Theorem~7]{Goe26c}.
+
+\smallskip
+\noindent\emph{Case 2: Support $3 \le k_0 \le 6$.}
+We pick $j \notin I$. Along a ruling, $d\log(y_i/y_j)$ reduces up to common scalar to $p_i/y_i - p_j/y_j = p_i/y_i$ for $i \in I$, so we see that $[p_i/y_i]_{i \in I}$ comes from global sections of $Q$ and has height at most $h_Q + O(1)$. Taking reciprocals (homogeneous degree $k_0 - 1$), we bound the height $h_I$ of $[y_i]_{i \in I}$ by $h_I \le (k_0 - 1) h_Q + O(1)$. Merging the $I$-block into $U := \sum_{i \in I} y_i$, we obtain a nondegenerate $(8 - k_0)$-term tuple with support weight $\le R_F(P) + h_I + O(1)$ and $H \le h_{\mathrm{merged}} + h_I + O(1)$. Applying~\cite[Theorem~8]{Goe26a} with $c := \binom{7 - k_0}{2}$, we obtain
+\[
+  H \le c S + (c + 1)(k_0 - 1) h_Q + o(H).
+\]
+For $k_0 = 3, 4, 5, 6$, we read off the pairs $(c,\, (c+1)(k_0 - 1))$ as $(6, 14), (3, 12), (1, 8), (0, 5)$. Since~\eqref{eq:seven-K} gives $h_Q \le H/81 + o(H)$ on a counterexample, we contradict $S/H < 1/9$ in every case.
+
+\smallskip
+\noindent\emph{Case 3: Full support $k_0 = 7$.}
+We resolve the coordinate boundary away from the disjoint vertex section $E_0$, where the differences of $z_i := p_i/y_i$ yield global sections of $Q$. Near $E_0$, we write ruling coordinates $y = p + t a(z)$ and compute $a_i/y_i - a_j/y_j = -(p_i/y_i - p_j/y_j)/t$, so we see that $z_i$ has at most simple poles along $E_0$ and that $[z_i]$ has height $\le h_Q + h_{E_0} + O(1)$. In this chart, $t$ divides the last four rows of $(f, \partial_t f, \partial_z f, \dots, \partial_z^4 f)$, giving $J \ge 4 E_0$. Taking reciprocals, we obtain $H \le 6(h_Q + h_{E_0}) + O(1) \le (6/4)(9 h_Q + h_J) + O(1)$, contradicting $9 h_Q + h_J < H/9 + o(H)$.
+\end{proof}
+
+\subsection{Tangent rulings and six stationary positions with base points}\label{app:six-stationary}
+
+We assume now that the focal curve varies and spans $\PP^5$. Moving three coordinate roots on the ruling to constant distinct points of $\PP^1$ by a fractional linear change, we work on $Y_0 := C \times \PP^1$. Clearing vertical common factors, we obtain seven coordinate sections of $M \boxtimes \OO(1)$ ($d := \deg M > 0$), a vertical mark set $B \subset C$ where some entire coordinate form vanishes, and seven ruling zero graphs $a_i \colon C \to \PP^1$ of degrees $l_i$. We set $L_0 := \sum_i l_i$, $\chi := 2g(C) - 2 + |B| \ge 0$, and let $D$ be the reduced union of the vertical fibres over $B$ and the seven graphs.
+
+We always have $d \le B_6(\chi + L_0)$. Indeed, we pick a nonconstant ratio $f$ of the three constant-graph coefficients, pass to a cover $u^N = f$, and set the ruling parameter equal to $c u$ for a generic constant $c$ missing kernel values at bad fibres. We thereby build a spanning seven-term curve of degree $\ge N d - O(1)$ with at most $N L_0 + 7\deg f$ marks outside $B$, and letting $N \to \infty$ we obtain $d \le B_6(\chi + L_0)$.
+
+When $D$ has strict normal crossings, we see that the coefficient matrix keeps rank $2$ on every fibre, since otherwise all nonzero specialized forms vanish at one point and produce a triple point. Then $K_{Y_0} + D$ has bidegree $(\chi + L_0, 5)$ while the hyperplane class has bidegree $(d, 1)$. From~\eqref{eq:rel-vojta}, we have
+\[
+  (\chi + L_0)T_0 + 5 h_t \le S + o(H), \qquad H = d T_0 + h_t + o(H),
+\]
+so we obtain $H \le B_6 S + o(H)$. Whenever all ruling cross-ratios are constant, the seven graphs are disjoint constant sections and $D$ has strict normal crossings.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ruling}(3) for six stationary positions]
+Suppose six ruling roots $a_1, \dots, a_6$ are finite, constant, and distinct. We write the first six coordinates as $s_i(x - a_i)$ ($s_i \in H^0(C, M)$) and the seventh as $-u x + v$, with $u := \sum s_i$ and $v := \sum a_i s_i$. Writing $L$ for the degree of the seventh graph, we note that the common zero divisor of $u, v$ has degree $d - L$. On every fibre, the coordinate matrix $A$ with rows $s_i(1, -a_i)$ is primitive; rank $1$ occurs exactly when one $s_i$ is a unit (making $u$ a unit there too), and rank $0$ never happens.
+
+\smallskip
+\noindent\emph{(1) Dependent scalar coefficients.}
+Suppose first that $s_1, \dots, s_6$ are linearly dependent over constants. Over $k(C)$, since the ruling derivative has rank $1$, we obtain a generic kernel vector $q = (f, 1)$ and $r = (r_1, r_2)$ with $(\partial A)q = A r$. We see that $f \neq a_i$ generically (otherwise five coordinates span dimension $2$) and
+\[
+  \frac{\partial s_i}{s_i} = h + \frac{k}{f - a_i} \qquad (h := r_2,\; k := r_1 - f r_2 \neq 0).
+\]
+Putting $t_i := 1/(f - a_i)$, we have $\partial t_i = -(\partial f) t_i^2$. Inducting on $j$, we see that $\partial^j s_i / s_i$ is a polynomial in $t_i$ of degree at most $j$, and its top term $\prod_{m=0}^{j-1}(k - m\,\partial f)$ does not depend on $i$. We compute the divided six-column Wronskian as the Vandermonde in the distinct $t_i$ times the product of these top terms over $j = 1, \dots, 5$. By linear dependence we have $k = m\,\partial f$ for some $m \in \{1, 2, 3, 4\}$. Hence $s_i/s_j$ is a constant multiple of $((f - a_i)/(f - a_j))^m$. By primitivity, at most one $s_i$ vanishes at any point of $C$, ruling out rank-$1$ fibres. Taking a minimal constant relation on $j \ge 3$ sections, we form a basepoint-free spanning $j$-term curve of degree $d$ marked in $B$, and we deduce $d \le B_{j-1}\chi \le B_5 \chi$.
+
+\smallskip
+\noindent\emph{(2) Independent coefficients, base-ideal resolution, and Wronskian saving.}
+When $s_1, \dots, s_6$ are linearly independent, at a rank-$1$ fibre $P \in C$ with unit index $i$ and uniformizer $z$ we put $n := \min_{j \neq i} \ord_P s_j > 0$ and $y := x - a_i$. Near $y = z = 0$, we have base ideal $(y, z^n)$, and the seventh graph $y = g(z)$ meets it to order $m := \ord_P g \ge n$. Blowing up $m$ times along $y = z^j Y$, we separate the two graphs and make $(y, z^n)$ principal after $n$ steps. Since every blowup center sits on $m_{\mathrm{br}} = 3$ local branches of the reduced boundary (two sections and one vertical component), we add weight $m_{\mathrm{br}} - 2 = 1$ to the log-canonical pullback sum $Z$.
+
+At the generic point of the $j$-th exceptional curve, we see that the base divisor has order $\min(j, n)$, that both the $i$-th and seventh coordinates have order $j$ ($j \le m$), and that the other five coordinates have orders $\ord_P s_k$. After we remove the base divisor, we find that some coordinate still vanishes generically on the $j$-th exceptional curve unless
+\[
+  j = n \qquad \text{and} \qquad \ord_P s_k = n \quad \text{for all five } k \neq i.
+\]
+We let $r$ count the fibres satisfying this condition, we let $E$ be the sum of their omitted strict exceptional curves, and we put $e := h_E$. On $C \times \PP^1$, each of the six constant graphs has bidegree $(0, 1)$ (height $t$), whereas the seventh has bidegree $(L, 1)$ (height $L T + t$). Telescoping $Z$ along the six disjoint constant graphs and along the seventh, we find
+\[
+  e \le \min(h_Z,\, r T) + o(H), \qquad h_Z \le \min(6t,\, t + L T) + o(H),
+\]
+where $T$ is the base degree-$1$ height and $t$ is the ruling parameter height.
+
+Next we form the divided Wronskian of $s_1, \dots, s_6$, a nonzero section of $K_C(B)^{15}$ of degree $15\chi$. At any common zero of $u, v$ (disjoint from rank-$1$ fibres, where $u$ is a unit), we replace two unit columns by $u, v$; this multiplies the determinant by a nonzero constant and gives vanishing order at least $2\ord(u, v)$. At each of the $r$ fibres losing a boundary component, the six orders are $(0, n, n, n, n, n)$ with $n > 0$. Since the logarithmic Vandermonde requires distinct exponents, we gain at least $0 + 1 + 2 + 3 + 4 = 10$ extra zeros after division. Summing over $C$, we get
+\begin{equation}\label{eq:six-stat-wronskian}
+  2(d - L) + 10 r \le 15\chi, \qquad d \le \frac{15}{2}\chi + L - 5r.
+\end{equation}
+
+\smallskip
+\noindent\emph{(3) Height combination.}
+We apply~\eqref{eq:rel-vojta} on the resolved model with the actual reduced boundary (after omitting $E$) and drop the effective base divisor in $H \le d T + t + o(H)$, obtaining
+\[
+  S \ge (\chi + L)T + 5t - h_Z - e + o(H) \ge \chi T + M - e + o(H),
+\]
+where $M := \max(L T - t,\, 4t)$. Splitting at $L T = 5t$, we check $L T + t \le \frac{3}{2} M$, together with $e \le L T + t + o(H)$ and $e \le r T + o(H)$. Substituting~\eqref{eq:six-stat-wronskian}, we obtain
+\[
+  H - \frac{15}{2} S \le L T + t - 5 r T - \frac{15}{2} M + \frac{15}{2} e + o(H)
+  \le \frac{7}{2}(L T + t) - \frac{15}{2} M + o(H)
+  \le -\frac{9}{4} M + o(H).
+\]
+In the dependent case we already have $d \le B_5 \chi$ with full fibre rank ($r = 0$, $e = 0$). In both cases we deduce $H \le \max(B_5, 15/2) S + o(H) \le B_6 S + o(H)$~\cite[Theorem~7]{Goe26c}.
+\end{proof}
+
+\section{Radical presentations, special actions, and every-degree field costs}\label{app:groups}
+
+Here we prove Theorem~\ref{thm:field-costs}(2) and~(4). Throughout, $F$ is the base field whose cost we bound, with $d := [F:\QQ]$, $u := 1 + \log(2d)$, $E := \delta_F + u$, $r := \max(\{5\} \cup \{m(T)\})$, and $v := \log(2r)$.
+
+\subsection{Separate radical presentation estimate}\label{app:radical}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-costs}(4), radical part]
+We use the transport parameters of~\cite[Appendix~A.6--A.8]{Goe26a}: fixed comparison parameter $B$, block length $s$, test constant $L_0$, auxiliary degree parameter $q$, and scale constants $c_B, C_B, C'_B, C''_B$ depending only on $B$. Let $F = K_0(\xi_1, \dots, \xi_t)$ with $K_0/\QQ$ abelian, $\xi_j^{n_j} = z_j \in K_0^\times$, $n_j \ge 2$, $n := \lcm_j n_j$, $\delta_0 := \delta_{K_0}$, and $t, \log n = O(u)$. Set $H_j := h(z_j)$, $D_0 := \delta_0 + u$, and $P := (t + 1) D_0 + \sum_{j=1}^t H_j$. Choose leakage shares
+\[
+  \sigma_j := c_B\Bigl(\frac{1}{t} + \frac{\sqrt{H_j}}{\sum_i \sqrt{H_i}}\Bigr)
+\]
+(omitting the second term if all $H_j = 0$).
+
+Let $K$ be a cyclotomic field containing $K_0$, $\mu_n$, and dyadic nodes of order $M_j$ (the least power of $2$ at least $8 s n_j L_0 / \sigma_j^2$). From the conductor $f$ of $K_0$ ($\log f \le 2\delta_0$) and the dyadic jumps of~\cite[Appendix~A.7--A.8]{Goe26a}, we prepare $K$ at cost $O_B(q D_0)$ with $\log[K:\QQ], \delta_K = O_B(D_0)$. Setting $A := \OO_K$ and $L := F K$, we have $\log[L:\QQ] \ll_B D_0$ and $\delta_L \le \delta_F + O_B(D_0)$. Over $K$, $L/K$ is abelian of degree $b \le d$, with a character eigenbasis $B_h = \prod_j \xi_j^{a_j(h)}$ ($1 \le h \le b$) obeying $\Tr_{L/K}(B_i/B_h) = b\,\delta_{ih}$.
+
+Fix a contiguous block of length $w + 1 \le s + 1$, set $m := C_B D_0$, and define decreasing log widths
+\[
+  R_t := 2 s m, \qquad R_{j-1} := R_j + C'_B(D_0 + H_j), \qquad L_{\mathrm{in}} := R_0 + 2 s m = O_B(P).
+\]
+Start from an ordinary $K$-box of scale $L_{\mathrm{in}}$ (layer $0$). At stage $j = 1, \dots, t$, we add independent $A$-coordinates indexed by $h$ to first-row steps $k = w, \dots, 1$ at log width $R_j + k m$. They evaluate to $e_{j,h} := (\lambda_1 \cdots \lambda_j)\prod_{i \le j} \xi_i^{a_i(h)}$, where $\lambda_i \in A$ and $Q_{a_j(h)}$ are the flat-polynomial clearings of~\cite[Appendix~A.8]{Goe26a} for $(n_i, z_i)$ (log house $O_B(D_0 + H_i)$, valid for any $n_i$ by the binomial identity). We use the horizontal curve $H(X) = \sum_h e_{j-1,h} v_h \lambda_j Q_{a_j(h)}(X)$ with scaling integer $1$ and Fourier interpolation on $\xi_j$ and $M_j$. Each old node offset lies in layer $j - 1$ with coefficient log house at most $R_j + s m + O_B(D_0 + H_j) \le R_{j-1} - m$. Right multiplication by the offset is upper-triangular with diagonal $1$ and saves at least $m$ per earlier column, so strip losses are negligible against $\sigma_j$. By~\cite[Appendix~A.6]{Goe26a}, each insertion has joint height
+\[
+  O_s\bigl(q \sigma_j \log(2 M_j) + q H_j / \sigma_j\bigr) + O_{\mathrm{instance}}(1).
+\]
+Summing over $j$, we obtain $O_B(q Z)$ with $Z = \delta_F + (t + 1)(\delta_0 + u) + (\sum_j \sqrt{H_j})^2$, since $\sum \sigma_j \ll c_B$, $\log M_j \ll_B u$, and $\sum H_j/\sigma_j \ll_B (\sum \sqrt{H_j})^2$.
+
+Attach on the right a uniform mixed box of scale $m/2$ with one formal first-row coordinate per retained label. For each integral $v \in L$, we write $v = \sum_h B_h \Tr_{L/K}(v/(b B_h))$ and pick a single denominator-clearing element $\mu_0 \in A$ of log house $O_B(P)$ via $\log^+|1/b|_w + \sum \log^+|1/z_j|_w$. Set $\mu := \mu_0 \prod \lambda_j$. On the last layer we have $h_{\mathrm{house}}(\mu v) \le h_{\mathrm{house}}(v) + O_B(P)$. Now perform the outer $K \to L$ change of~\cite[Appendix~A.8]{Goe26a} at scale $L' = C''_B(P + \delta_F)$: expand the mixed box, add $\mu v$ by a central corner permutation, and reverse the stack. We convert the mixed box to an ordinary $L$-box at total cost $O_B(q Z)$. From the three-marked line comparison of~\cite[Appendix~A.7, \S3.1, \S3.3]{Goe26a} over $L$, we obtain $h(x) \le (1 + \varepsilon) R_F(x) + O_\varepsilon(Z)$.
+\end{proof}
+
+\subsection{Special actions: \texorpdfstring{$\PSL_2(q)$, $S_m/A_m$}{PSL2(q), Sm/Am}, and tower composition}\label{app:special-actions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-costs}(4), special-action part]
+\emph{Projective groups $\PSL_2(q)$ ($q \ge 4$).}
+By Dickson's classification~\cite[Theorem~A.1]{GZ10}, every nonabelian simple section of $\PSL_2(q)$ is $A_5$ or $\PSL_2(q')$ ($q' \le q$). None has order $2520 = |A_7|$: for even $q'$ the orders $q'^3 - q'$ straddle $2520$ between $8$ and $16$, while for odd $q'$ the values $(q'^3 - q')/2$ straddle $2520$ between $17$ and $19$. Thus no $A_7$ section occurs.
+
+Take a relative extension $L/K$ with closure $C/K$ of group $G = \PSL_2(q)$, stabilizer $H$, and degree $n = [G:H]$. Let $J \supseteq H$ be a maximal proper subgroup. The action on $G/J$ is primitive and faithful without $A_7$ sections. By Burness--Shalev~\cite[Theorem~1]{BS22}, we have a base of bounded size on $G/J$, and it lifts to $G/H$. From~\eqref{eq:base-disc}, we have
+\[
+  \log[C : K] \ll \log n, \qquad \Delta(C/K) \ll \Delta(L/K).
+\]
+We step through a Borel subgroup of index $q + 1$ followed by a solvable Galois refinement, so we have $S = \sqrt{q + 1}$ and $Z \ll (q + u^2) E$. Now suppose $H$ lies in no Borel subgroup. Any nontrivial $p$-part fixes a unique point of $\PP^1(\FF_q)$, dihedral and Borel-$p'$ types have order $O(q)$, $A_4, S_4, A_5$ are bounded, and proper subfields have size $\le \sqrt{q}$. By Dickson's list we have $|H| \ll q^{3/2}$, so $n \gg q^{3/2}$ and $Z \ll d^{2/3} E$. For $H = 1$, we have $n \asymp q^3$ and $Z \ll d^{1/3} E$.
+
+\smallskip
+\noindent\emph{Symmetric and alternating groups $S_m, A_m$ ($m \ge 5$).}
+Take $G = S_m$ or $A_m$ and $L = C^H$ of degree $n$ over $K$. Suppose first $m \ge 36$ and $n < \binom{m}{9}$. By the small-index theorem~\cite[Theorem~5.2B]{DM96}, there exists an $H$-invariant set $W$ of $a < 9$ letters obeying
+\[
+  A_{[m] \setminus W} \le H \le \Stab_{\mathrm{set}}(W).
+\]
+By faithfulness we have $a \neq 0$, and $a = 1$ is the excluded natural point stabilizer or its index-$2$ subgroup. We therefore have $2 \le a \le 8$ and $n \ge \binom{m}{2}$. Let $J$ be the pointwise stabilizer of $W$, set $I := H \cap J$ ($[J : I] \le 2$, $I \trianglelefteq H$), and set $M := C^I$. Then $M/L$ is Galois, and $K \to M$ factors into $a$ steps of degrees $\le m$ plus at most one quadratic step. Thus we have $\log[M:K] \ll \log n$ and $S \ll \sqrt{m} \ll n^{1/4}$. If $g \in G$ moves $z$ letters, for the moved-coset fractions we have
+\[
+  p_H(g) \ge \frac{z}{m}\cdot\frac{m - a}{m - 1}, \qquad
+  p_I(g) \le p_H(g) + \frac{a z}{m} \ll p_H(g).
+\]
+Averaging over lower ramification groups, we obtain $\Delta(M/K) \ll \Delta(L/K)$. When $n \le m^c$, we replace $9$ by $k > c$ and obtain $Z \ll_c m E$.
+
+For $n \ge \binom{m}{9}$ with $m \ge 36$, take $M = C$ with base size $\le \log_2|G| \ll m\log(2m)$. We have
+\[
+  \log[M : K] \ll m\log(2m), \qquad S \ll m^{3/2}, \qquad \Delta(M/K) \ll m\log(2m)\,\Delta(L/K),
+\]
+all $O(n^{1/6})$ since $n \gg m^9$. We absorb $m < 36$ into the implicit constant.
+
+\smallskip
+\noindent\emph{Tower composition.}
+Refine every solvable step into primitive substeps, and for each step $K_i/K_{i-1}$ of degree $n_i$ take the Galois overfield $M_i/K_i$ above. Set $\alpha := 1/2$ for symmetric, alternating, and solvable towers, or $\alpha := 2/3$ when non-Borel $\PSL_2$ steps enter. Let $M$ be the compositum of all $M_i$, set $a_i := \log(2[M_i : K_{i-1}]) + S_i$, and pick $b_i \ge 1$ with $\Delta(M_i/K_{i-1}) \le b_i \Delta(K_i/K_{i-1})$. Each step obeys $a_i^2 b_i \ll n_i^\alpha$, $a_i \ll n_i^{\alpha/2}$, and $b_i \ll n_i^\alpha$. Set $A := \sum a_i$ and $B := \max b_i = b_j$. We have
+\[
+  A^2 B \le 2 a_j^2 b_j + 2 b_j \Bigl(\sum_{i \neq j} a_i\Bigr)^2 \ll d^\alpha.
+\]
+With $c_i := \log(2[M_i : K_{i-1}])$, we likewise obtain $A^2 u_M \ll u d^\alpha$. Since $\delta_M \le \delta_F + \sum \Delta(M_i/K_i) \le B \delta_F$, from~\eqref{eq:Z-tower} we have $Z(F) \ll d^\alpha E$.
+\end{proof}
+
+\subsection{Every-degree bound via ordered subset products}\label{app:every-degree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-costs}(2)]
+We call a finite group \emph{$r$-bounded} if every nonabelian composition factor has minimum index at most $r$. This property passes to sections and rules out $A_{r+1}$. By~\cite[Lemma~2.2]{BS22}, we therefore have $|P| \le (r + 1)^{b - 1}$ for every $r$-bounded group $P$ acting faithfully on $b$ letters.
+
+\smallskip
+\noindent\emph{(1) Primitive group dichotomy.}
+We claim that every $r$-bounded primitive permutation group $G$ of degree $n > 1$ falls into one of two cases:
+\begin{enumerate}[label=(\alph*)]
+\item $\log|G| \ll v \log n$ and every nonidentity element of $G$ moves at least $n/3$ letters; or
+\item $A_m^b \le G \le S_m \wr S_b$ acting on the product of $b$ copies of the $k$-subsets of an $m$-set, with $m \le r$, $1 \le k \le m/2$, and $n = \binom{m}{k}^b$.
+\end{enumerate}
+Outside subset products, we get the minimal-degree bound ($\ge n/3$) from Liebeck--Saxl~\cite{LS91} (see~\cite[\S3]{Mar23} and~\cite[Theorem~2.30]{Kiv18}), while in subset products we have $m \le r$ since $A_m$ is a section. To bound $|G|$ off~(b), we adapt~\cite[\S3]{GNS18} so that we allow arbitrary cyclic factors.
+
+In the affine case, we write $G = V \rtimes H$ with $|V| = n$ and $H$ irreducible linear. If $H$ is primitive linear, from~\cite[Theorem~3.2]{GNS18} we get base size $O(1)$, $O(1 + l)$ when a quasisimple classical subgroup of dimension $l$ enters, or $O(1 + \log a)$ when $A_a$ enters. In the classical case we have $l \ll v$ by~\cite[Table~4]{GMPS15}, and in the alternating case $a \le r$, so we obtain $|G| \le n^{O(v)}$. If instead $H$ preserves a maximal direct sum of $b$ copies of a subspace $W$, the stabilizer induces a primitive linear group $P$ on $W$ with $|P| \le |W|^{O(v)}$, while the group permuting the $b$ summands has order at most $(r + 1)^{b - 1}$. We thus obtain
+\[
+  |G| \le (r + 1)^{b - 1} |W|^{O(b v)} \le n^{O(v)}.
+\]
+
+In the nonabelian socle case, we write $N = T^b$ for a nonabelian simple group $T$, with point stabilizer $H$ and $L := H \cap N$. From~\cite[Lemma~3.5]{GNS18}, we have $|\Aut(T)| \le |T|^{O(1)}$ and
+\[
+  |G| \le n (r + 1)^{b - 1} |T|^{O(b)}.
+\]
+If $L$ maps onto every factor $T$, then by faithfulness $L$ is a product of full diagonals on blocks of size at least $2$; we therefore have $n \ge |T|^{b/2}$ and $\log|G| \ll v \log n$. Otherwise each projection $L_i < T$ has a common index $e$, and by maximality of $H$ we have $L = \prod L_i$ and $n = e^b$. For nonalternating $T$, we read $\log|T| \ll \log^2(2 m(T)) \ll v \log e$ from Table~\ref{tab:lie-exponents}. For $T = A_m$ ($m \ge 40$), either we have $e \ge \binom{m}{\lfloor m/4 \rfloor}$ with $\log e \gg m$, or by the small-index theorem~\cite[Theorem~5.2B]{DM96} we find a canonical $L_i$-fixed $k$-set $W_i$ ($k < \lfloor m/4 \rfloor$), and moving $W_i$ under $H$ puts $G$ in case~(b).
+
+\smallskip
+\noindent\emph{(2) Ordered-subset-product extension with discriminant ratio $\le 2$.}
+Let $L/K$ be a primitive step with closure $C$ and group $G$ in case~(b), where $H = \Gal(C/L)$ fixes the tuple $(W_1, \dots, W_b)$ of $k$-subsets. We let $I \trianglelefteq H$ be the kernel of $H$ on the disjoint union of the tagged sets $W_i$, and we set $M := C^I$ (Galois over $L$). We pass first through the slot quotient (of order at most $(r+1)^{b-1}$, refined via point chains of degrees $\le r$ or prime cyclic) and then fix the $b k$ marked letters one by one, each step having degree $\le m \le r$. Since $\binom{m}{k} \ge (m/k)^k \ge 2^k$, we have
+\begin{equation}\label{eq:ord-sub-deg}
+  \log[M : K] \le (b - 1)\log(r + 1) + b k \log m \ll v \log n.
+\end{equation}
+
+We claim that $p_I(g) \le 2 p_H(g)$ for every $g \in G$. If $g$ moves slots nontrivially, a fixed tuple forces one $k$-subset from another with chance at most $1/\binom{m}{k} \le 1/2$, so we have $p_I(g) \le 1 \le 2 p_H(g)$. Otherwise $g$ fixes each slot. In any slot where $g$ moves $z \ge 2$ letters, we let $X$ count chosen moved letters and $Y$ count chosen letters sent outside the chosen set. Conditioned on $X = x > 0$, we have $\Pr(Y > 0 \mid X = x) \ge \mathbb{E}[Y/x \mid X = x] = (z - x)/(z - 1)$. Using Cauchy--Schwarz and factorial moments without replacement, we obtain
+\[
+  \mathbb{E}[X \mid X > 0] \le \frac{\mathbb{E}[X^2]}{\mathbb{E}[X]} = 1 + \frac{(z - 1)(k - 1)}{m - 1},
+\]
+and hence $\Pr(Y > 0) \ge \Pr(X > 0)(m - k)/(m - 1) \ge \Pr(X > 0)/2$. We put $a_i := \Pr(X_i > 0)$ across independent slots. Since $1 - \prod_i (1 - t a_i)$ is concave on $t \in [0, 1]$, we have
+\[
+  p_H(g) \ge 1 - \prod_i (1 - a_i/2) \ge \frac{1}{2}\Bigl(1 - \prod_i (1 - a_i)\Bigr) = \frac{1}{2}\, p_I(g).
+\]
+Averaging over lower ramification groups, we obtain $\Delta(M/K) \le 2\Delta(L/K)$.
+
+\smallskip
+\noindent\emph{(3) Assembly.}
+We refine $\QQ \subseteq F$ into primitive steps $L_i/L_{i-1}$ of degrees $n_i$. For each step we take $M_i$ to be the relative closure in case~(a) (where $\log[M_i : L_{i-1}] \ll v \log n_i$ and $\Delta(M_i/L_{i-1}) \le 3\Delta(L_i/L_{i-1})$ from $\ge n_i/3$ motion) or the ordered field in case~(b) (ratio $\le 2$). We form the compositum $M$ of all $M_i$ and pull each $M_i$ up over $F$ by Galois base change, so we have
+\[
+  \log[M : \QQ] \ll u v, \qquad
+  \delta_M \le \delta_F + \sum_i \Delta(M_i/L_i) \le \delta_F + 2\sum_i \Delta(L_i/L_{i-1}) = 3\delta_F.
+\]
+In~\eqref{eq:Z-tower}, every non-prime-cyclic step has degree $\le r$, so we have $u_M \ll u v$, $S \ll (\sqrt{r}/v) u_M \ll \sqrt{r}\, u$, and $(u_M + S)^2 E_M \ll r u^2(\delta_F + u v)$. Taking the minimum with the single-step bound $d E$, we obtain~\eqref{eq:Z-every-degree}.
+\end{proof}
+\section{Compact-comparison obstructions}\label{app:obstructions}
+
+In this appendix we prove Theorem~\ref{thm:obstructions}, where we establish lower walls for the digit Taylor-block minimum, cyclotomic helper lists, and the lifted surface $Y$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}]
+\emph{Part~(1): Taylor-block minimum.}
+We take the witness rows $S_\alpha$ of~\cite[Appendix~C]{V} with block coordinate products $q_\alpha$, tolerance $\delta_0$, coordinate counts $a, b$, block lengths $l_Y + l_Z \ge k_0$, monomial cutoff $L_T$, and parameters $\ell, \rho$. We keep the zero Taylor column as in~\cite[Appendix~A.3]{Goe26a}, let $z$ be the digit tuple (including the base), and write $h_0 = h_Y + h_Z$ for the reconstructed projective height sum. The zero column holds $q_\alpha(z)^{(\ell+\rho)T}$ times every monomial of degree $\le L_T$, among them $1$ and pure $L_T$-th powers. When we take local minima over $\alpha$, we drop a maximal coordinate in each block, and by the product formula we obtain
+\[
+  \frac{1}{T}\sum_v n_v \min_\alpha \log\|S_\alpha\|_v \ge -(\ell + \rho) h_0 + \frac{L_T}{T} h(1:z).
+\]
+From $(\ell + 3\rho)(a - 1) \le a\ell + 1 + \delta_0$ and the same bound for $Z$, we have $L_T/T \ge \frac{2}{3}(\ell - 1)k_0$. For $\ell \ge 2$ and $\rho < 1$, a nonpositive left side gives us $h(1:z) \le \frac{9}{2} h_0 / k_0$.
+
+Now suppose $z$ consists of algebraic integers generating a field $\QQ(z)$ of degree $D$ over $\QQ$ with a quadratic subfield $F$. We pick at most $\log_2 D$ generators and form a linear sum $\alpha$ with integer weights in $[0, D^2]$ that splits all embeddings. With $C := D^2 \log_2 D$, we have
+\[
+  \delta_F \le \delta_{\QQ(z)} \le (D - 1)\bigl(\log(2 C) + 2 h(1:z)\bigr), \qquad
+  h_0 \ge \frac{k_0}{9}\Bigl(\frac{\delta_F}{D - 1} - \log(2 C)\Bigr).
+\]
+
+\smallskip
+\noindent\emph{Part~(2): Cyclotomic helper wall.}
+We write $K = \QQ(\mu_N)$ with $8 f \mid N$ and $N = N_0 \prod_{p \mid f} p^{a_p}$ ($\gcd(N_0, f) = 1$). We set $K_0 := \QQ(\mu_{N_0})$, pick primitive $p^{a_p}$-th roots $\xi_p$, and put $\zeta_p := \xi_p^{p^{a_p - 1}}$. By the cyclotomic integer ring theorem~\cite{Was97}, every $y \in \OO_K$ has an $\OO_{K_0}$-array $C$ with
+\[
+  y = \sum_{r, j} C_{r, j} \prod_{p \mid f} \xi_p^{r_p} \zeta_p^{j_p}
+  \qquad \Bigl(0 \le r_p < p^{a_p - 1},\; j \in \prod_{p \mid f} \FF_p\Bigr).
+\]
+We let $P$ be the product of orthogonal projections off the constant vector in each $j_p$ direction, and we average $|\sigma y|^2$ over extensions of a fixed embedding of $K_0$. Cross terms with distinct $r$ cancel and nonzero residues pick up $p/(p - 1)$, so we get $\operatorname{mean}|\sigma y|^2 = (f/\varphi(f))\|P C\|_2^2$. Next we pick independent uniform anchors $i_p \in \FF_p$ and subtract the slice $j_p = i_p$ in each coordinate. We obtain a canonical $\OO_{K_0}$-integral array $C^i$ that preserves evaluation, projection, and divisibility by rational integers, with house $\le 2^w \exp(h_{\mathrm{house}}(y))$ and $\mathbb{E}_i \|C^i\|_2^2 = 2^w \|P C\|_2^2$. We then average over embeddings of $K_0$; since every nonzero integral entry contributes at least $1$, the expected support size of $C^i$ is at most $2^w \exp(2 h_{\mathrm{house}}(y))$, independent of $N$.
+
+For $b = 1$, we take $A, B$ to be rational linear combinations of a list $y$ of $J$ integers of $K$ of log house $\le Y'$, and we set $g := \prod_{p \mid f} \sum_{j \in \FF_p} \chi_p(j) \zeta_p^j$ ($g^2 = \pm f$). Since $\mu_8 \subset K_0$, we have $x = c_0 + c_1 g$ with $c_0, c_1 \in K_0$ and $c_1 \neq 0$. On arrays, multiplication by $g/\sqrt{f}$ acts as a convolution $T$ unitary on $\operatorname{im} P$ that kills $\ker P$ and has entries $\le 1/\sqrt{f}$. We set $V := A - c_0 B$, so $P V$ is a nonzero multiple of $T P B$. Writing $S_i$ for the union support size of the anchored arrays of $y$, we have
+\[
+  \|P B\|_2 \|P V\|_2 = |\langle T B^i,\, V^i \rangle| \le \frac{S_i}{\sqrt{f}} \|B^i\|_2 \|V^i\|_2.
+\]
+By Markov's inequality, with probability $\ge 1/2$ both $\|B^i\|_2^2$ and $\|V^i\|_2^2$ stay at most $4 \cdot 2^w$ times their projected squared norms, so we get $\mathbb{E}_i S_i \ge \sqrt{f}/(8 \cdot 2^w)$. For helper lists $y_l \equiv y \pmod{l^s \OO_K}$ of log house $\le Y'_1$, any target union position absent from $y_l$ has a witnessing nonzero coefficient divisible by $l^s$. The sum of $s \log l$ over primes missing a given position is at most $Y' + w\log 2$. Once $W = \sum_l s\log l \ge 2(Y' + w\log 2)$, the $W$-weighted average of helper support sizes is at least $S_i/2$, and we obtain $J \cdot 2^w \exp(2 Y'_1) \ge \sqrt{f}/(16 \cdot 2^w)$.
+
+For general $[L : K] = b$ and degree-$c$ recovery $x = A(z)/B(z)$, we let $y$ be the coefficients of $\Norm_{L/K}(\sum_j U_j m_j(z))$ over degree-$\le c$ monomials $m_j(z)$. They lie in $\OO_K$, preserve congruences modulo $l^s$, and have log house $\le b c Y + O_{b,c,t}(1)$ (and $b c Y_1 + O_{b,c,t}(1)$ for helpers). When we substitute $U = B + \tau A$, we obtain linear-to-constant ratio $b x \in F \setminus \QQ$. From our linear-list estimate, we get $b c Y_1 \ge (\log f)/4 - w\log 2 - C_{b,c,t}$. In the parameters of~\cite[Appendix~A.4]{Goe26a} ($W \ge s \exp(501 X) H$, $Y \le 2 H / k_0$, $Y_1 \le \exp(-390 X) H$), for large $H$ and large $X$ we obtain
+\[
+  H \ge \frac{\exp(390 X)}{bc}\Bigl(\frac{\log f}{4} - w\log 2 - O_{b,c,k_0}(1)\Bigr).
+\]
+
+\smallskip
+\noindent\emph{Part~(3): Geometric lower bound on $Y$.}
+On the surface $Y \to \PP^1 \times \PP^1$ of~\cite[\S3.1]{Goe26a} with contact parameter $m_0 > 4$, we set $P := 3^t$, let $x$ be the larger root of $x^2 - (P^2 + 2)x + 1 = 0$, and take $\lambda := j \cdot 3^{\lceil 2t/m_0 \rceil}$ for $j$ in a fixed finite set of positive integers. Since $(P^2 + 2)^2 - 4 = P^2(P^2 + 4)$, the field $F = \QQ(\sqrt{P^2 + 4})$ is quadratic with $\delta_F \le \log P + O(1)$, $h(x) = \log P + O(1)$, and $(x - 1)^2 = P^2 x$. Finite contact occurs above $3$ alone (order $\ord_3 P$) and archimedean contact is $2\log P + O(1)$, and $m_0\lambda$ covers both. By the Jacobian inequality of~\cite[\S3.1]{Goe26a} and $h(\lambda) \le 2(\log P)/m_0 + O_j(1)$, for the lifted point $Q \in Y(F)$ we have
+\[
+  h_{K_Y}(Q) \ge \Bigl(1 - \frac{4}{m_0}\Bigr) h(x) - O_{m_0,j}(1), \qquad h_A(Q) \le C_{m_0} h(x) + O_{m_0,j}(1).
+\]
+We pick more values of $j$ than the generic fibre bound of any proper closed exception. This avoids the exception for all large $t$ and shows us $B_{m_0}(\xi) \ge 1 - 4/m_0 - C_{m_0} \xi$ whenever $1 - 4/m_0 - C_{m_0} \xi > 0$.
+\end{proof}
+
+\section{Explicit Szpiro endpoints and Diophantine sharpness}\label{app:szpiro-endpoints}
+
+Here we prove Theorem~\ref{thm:szpiro}(3) directly and finish the pairwise-gcd, Catalan--Pillai, and sharpness counterexamples of Theorem~\ref{thm:diophantine}(2)--(3).
+
+\subsection{Explicit endpoints for relative Szpiro}\label{app:szpiro-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:szpiro}(3)]
+Consider the Legendre family $E_\lambda \colon y^2 = X(X - 1)(X - \lambda)$, with discriminant $16\lambda^2(1 - \lambda)^2$ and $j$-invariant $J(\lambda) = 256(1 - \lambda + \lambda^2)^3 / (\lambda^2(1 - \lambda)^2)$ ($h(j) = 6 h(\lambda) + O(1)$). Good reduction holds off $2$ and the support of $\lambda, 1 - \lambda$. If $\lambda$ and $1 - \lambda$ have fixed rational prime support, then $C(E_\lambda) = O(1)$; if also all archimedean conjugates of $\lambda$ stay inside a fixed compact subset of $\CC \setminus \{0, 1\}$, then $D(E_\lambda), H(E_\lambda), h(j), 12 h_{\mathrm{Falt}}, 12 h_{\mathrm{st}}$ are all at least $h(j) - O(1)$.
+
+We use a simultaneous congruence and archimedean construction: pick coprime integers $U, V > 1$ outside finitely many test primes, with $U \equiv 1 + l \pmod{l^2}$ at an odd prime $l$ and $U, V \equiv 1$ at all other congruence primes. Choosing $b$ divisible by the order of $V$ modulo $l^h$ and choosing $a \pmod{l^{h-1}}$, we hit any principal unit modulo $l^h$ (since $\ord_l(U^{l^{r_0}} - 1) = r_0 + 1$ for every $r_0 \ge 0$). Meanwhile, irrationality of $\log U / \log V$ keeps $U^a / V^b$ dense in $(0, \infty)$, so we keep parameters inside any chosen compact interval with arbitrarily large $a, b$ and fixed prime support.
+
+\smallskip
+\noindent\emph{Global endpoint ($B \le 6$ fails for every $m \ge 2$).}
+Let $\lambda$ be a root of $X^m - T(X - 1)$ with $T = (a_0 / q) U^a / V^b$, where $p, q, l$ are distinct large primes, $v_p(a_0) = 1$, $q \nmid a_0$, $a_0/q \equiv T_0 := m^m / (m - 1)^{m-1} \pmod{l}$, and $\ord_l(T - T_0) = 2 j_0 + 1$ with $j_0 \to \infty$. Eisenstein at $p$, Newton polygon cycle $(m - 1, 1)$ at $q$, and Hensel separation of the unique double root $m/(m - 1)$ at $l$ (a transposition) give Galois group $S_m$. We have $m h(\lambda) = h(T) + O_m(1)$, while off fixed support the discriminant is supported on $m^m q V^b - (m - 1)^{m-1} a_0 U^a$ and drops by $2 j_0$ powers of $l$. We obtain
+\[
+  m \delta_F \le h(T) - 2 j_0 \log l + O_m(1).
+\]
+Keeping $T$ in a compact interval off $0, \infty, T_0$, we keep all conjugates of $\lambda$ away from $0, 1, \infty$. For $m > 2$, no nonidentity element of the $S_3$ deck group of $J$ preserves $X^m/(X - 1)$ since its poles $1$ and $\infty$ have unequal orders. We have $\QQ(J(\lambda)) = F$ off finitely many $T$, and $h(j(E_\lambda)) - 6\delta_F \to \infty$ with $C(E_\lambda) = O(1)$.
+
+For $m = 2$, $X \mapsto X/(X - 1)$ fixes $X^2/(X - 1)$. We pass instead to the $2$-isogenous curve $E'_\lambda \colon y^2 = X^3 + 2(1 + \lambda) X^2 + (1 - \lambda)^2 X$, of discriminant $256\lambda(1 - \lambda)^4$ and $j$-invariant
+\[
+  j'(\lambda) = \frac{16(1 + 14\lambda + \lambda^2)^3}{\lambda(1 - \lambda)^4}.
+\]
+Its degree is $6$ with unequal pole orders at $1$ and $\infty$, so we have $\QQ(j'(\lambda)) = F$ off finitely many $T$ and $h(j') - 6\delta_F \to \infty$ with $C(E'_\lambda) = O(1)$.
+
+\smallskip
+\noindent\emph{Generic endpoint ($B \le 3$ fails off any proper closed subset of $\Sym^m\PP^1$).}
+Set $t := U^a / V^b$, $\lambda := z^{m-1}$, and $z^m - z = t Q(z)$ with integral $Q$ of degree $\le m - 1$. At $t = 1$, by CRT we impose irreducibility modulo one prime, cycle type $(m - 1, 1)$ at a second, and a unique double root off $Z^m - Z = 0$ at a large prime $l$. Since the discriminant $D_Q(t)$ has a simple zero at $t = 1 \pmod{l}$, Hensel lifting and our principal-unit construction yield $\ord_l D_Q(t) = 2 j_0 + 1$ with $j_0 \to \infty$. We obtain Galois group $S_m$, $C(E_\lambda) = O(1)$, and
+\[
+  m \delta_F \le (2m - 2) h(t) - 2 j_0 \log l + O_{m,Q,U,V}(1), \qquad
+  m h(\lambda) = (m - 1) h(t) + O_{m,Q}(1).
+\]
+Choosing $Q$ in its congruence class outside the pullback of any prescribed proper closed subset of $\Sym^m\PP^1$ along $z \mapsto J(z^{m-1})$ and keeping $t$ in a compact interval, we have $h(j) - 3\delta_F \to \infty$ generically.
+
+\smallskip
+\noindent\emph{Conductor endpoint ($A \le 6$ fails for every finite $B$, even generically).}
+Fix a degree-$m$ field $F$ with $S_m$ closure (or $F = \QQ$ for $m = 1$) and an odd prime $l$ splitting completely in $F$ with a place $w \mid l$. Pick $\theta \in \OO_F$ with $\theta \equiv 1 \pmod{w}$ whose $J(\theta)$ conjugates are distinct and miss the prescribed proper closed subset. Set $\lambda := \theta U^a / V^b$ with $U, V$ prime to $l$, prescribing $\ord_w(1 - \lambda) \ge j_0 \to \infty$ while keeping $U^a/V^b$ near $1$. Off fixed support, every bad place divides $1 - \lambda$ and has multiplicative reduction ($f = 1$). Since $w$ alone absorbs at least $j_0 (\log l)/m$ from the positive orders of $1 - \lambda$, we have $C(E_\lambda) \le h(\lambda) - j_0 (\log l)/m + O(1)$, so $h(j(E_\lambda)) - 6 C(E_\lambda) \to \infty$ at fixed $\delta_F$.
+\end{proof}
+
+\subsection{Pairwise-gcd Fermat, Catalan--Pillai, and sharpness counterexamples}\label{app:fermat-catalan}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diophantine}(2)--(3)]
+\emph{Unrestricted unit counterexample.}
+Over $k = F = \QQ(\sqrt{5})$, set $\varphi := (1 + \sqrt{5})/2$, so $\varphi + 1 = \varphi^2$. For any pairwise coprime $p, q, r \ge 4$, choose $t > 2\max(p, q, r)$ with $t \equiv -1 \pmod{p}$, $t \equiv 0 \pmod{q}$, and $t \equiv -2 \pmod{r}$ (possible by adding a multiple of $pqr$), and set $x := \varphi^{(t+1)/p}$, $y := \varphi^{t/q}$, $z := \varphi^{(t+2)/r}$. Since all three quotients exceed $2$, any two equal quotients would divide the difference $1$ or $2$ between the corresponding numerators, which is impossible. Hence $x^p + y^q = z^r$ is a primitive integral unit solution with non-torsion ratios, ruling out any unrestricted upper bound on $\min(p, q, r)$.
+
+\smallskip
+\noindent\emph{Pairwise-gcd bound.}
+For $A x^p + B y^q = C z^r$, set $g := \gcd(p, q)$, $u_0 := x^{p/g}/y^{q/g}$, $T := k(u_0, A/C, B/C)$, $d_0 := [F : T]$, and $t := A x^p / (C z^r) \in T$. From~\eqref{eq:rel-disc-theta}, we have $\delta_T - \delta_k \ll_m 1 + h(u_0) + h_c$ and $g h(u_0) \le H + h_c$. At any contact place $v$ of $T$ not below $S$, write $(p_1, p_2, p_3) := (p, q, r)$ and let $i \in \{1, 2, 3\}$ be the coordinate with single positive reduced order $a$. Then $p_i \mid e_w a$ for every $w \mid v$. Summing with residue degrees gives $p_i \mid d_0 a$. Thus $v$ absorbs at least $p_i/\gcd(p_i, d_0)$ normalized orders, and summing over $v$ we obtain
+\[
+  R_T(t) \le \Bigl(\frac{\gcd(p, d_0)}{p} + \frac{\gcd(q, d_0)}{q} + \frac{\gcd(r, d_0)}{r}\Bigr) H + m s(S).
+\]
+When $r \nmid d_0$ and $g \ge 8 m$, the bracket is at most $2 m / g + 1/2 \le 3/4$. From~\cite[Theorem~4]{Goe26a} over $T$ with tolerance $1/8$, after absorbing $O_m(h(u_0))$ for large $g$, we obtain
+\[
+  H + g h(u_0) \ll_m Z(k) + s(S) + h_c.
+\]
+Since $h(u_0) \gg_m 1/B(k)$, we have $g \ll_m B(k)(Z(k) + s(S) + h_c)$. Conversely, over $k = \QQ$, the triple $x = 2$, $y = 1$, $p \ge 5$ odd, $q = 2p$, $r = 2$, $z = \sqrt{2^p + 1}$ is a primitive integral quadratic solution with $g = p$ unbounded and $r = 2 = d_0$, so $r \nmid d_0$ is sharp.
+
+\smallskip
+\noindent\emph{Catalan--Pillai.}
+For $A x^p - B y^q = C$ ($1/p + 1/q < 1$, $S$-integral $x, y$), the constant coordinate $C$ sets the common minimum to $0$ off $S$ and unequal coefficient orders. We therefore have
+\[
+  R_F(A x^p / C) \le \Bigl(\frac{1}{p} + \frac{1}{q}\Bigr) H + 3 h_c + s(S) \le \frac{5}{6} H + 3 h_c + s(S).
+\]
+From~\cite[Theorem~4]{Goe26a}, we have $H + p h(x) + q h(y) \ll_m Z(k) + s(S) + h_c + \Delta$. When $q \nmid [F : k(x, A/C, B/C)]$, we work over $T := k(x, A/C, B/C)$ as above. The radical slope is at most $m/p + 1/2$, which drops $\Delta$ for large $p$, and we obtain $p \ll_m B(k)(Z(k) + s(S) + h_c)$ for non-torsion $x$. Over $\QQ(\sqrt{2^p - 1})$ ($p \ge 3$, $2^p - 1 \equiv 7 \pmod{8}$ nonsquare), $2^p - (\sqrt{2^p - 1})^2 = 1$ shows that $q \nmid [F : T]$ is sharp even when neither base is a unit.
+\end{proof}
+
+\section{Dominant configuration family and simultaneous sharpness}\label{app:moving}
+
+Here we prove Theorem~\ref{thm:moving}(2), constructing a dominant algebraic family onto $(\PP^1 \times \PP^d)^m$ and establishing simultaneous sharpness of $(d, (1 - d)/2)$ on $\Sym^m(\PP^1 \times \PP^d)$ for all $d \ge 2$ and $m \ge 2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moving}(2)]
+\emph{(1) Dominant algebraic family.}
+Set $b := m - 1 \ge 1$. Over characteristic zero, consider polynomials $x(z)$ and $f_0(z), \dots, f_d(z)$ of degrees at most $b$ obeying
+\begin{equation}\label{eq:vanish-2b}
+  Y(z) := \sum_{j=0}^d f_j(z)\, x(z)^j \equiv 0 \pmod{z^{2b}}.
+\end{equation}
+We claim there is an irreducible component on which evaluation at $m$ free points $z_1, \dots, z_m$ dominates $(\PP^1 \times \PP^d)^m$, with $Y(z) = z^{2b} R(z)$ ($R$ of degree $(d - 1)b$ with simple nonzero roots), $\deg x = b$, and $(f_0, \dots, f_d)$ basepoint-free of degree $b$.
+
+Evaluate at $x = z^b$, $f_0 = A z^b$, $f_1 = -A + B z^b$ ($A \neq 0$), and general $f_2, \dots, f_d$ with $B + f_2(0) \neq 0$. Then $Y = z^{2b} R$ with $R = B + \sum_{j=2}^d z^{(j-2)b} f_j$ covering every polynomial of degree $\le (d - 1)b$, and $(f_0, f_1)$ is basepoint-free. Take the $m$ roots of $\pi(z) := z^m - 1$ as evaluation points, writing $[u]$ for remainder modulo $\pi$. Before imposing~\eqref{eq:vanish-2b}, evaluation is submersive by interpolation. We therefore check that variations in its kernel fill the $2b$-dimensional quotient of~\eqref{eq:vanish-2b}.
+
+Take any polynomials $L, V$ of degree $\le b$. Vary $x$ by $V$, shift each $z_i$ by $-V(z_i)/x'(z_i)$, and vary $f_j$ by $\delta f_j := [L f_j + V f'_j / x']$ (valid since $x'$ is invertible modulo $\pi$). These variations preserve the evaluated projective data. For $L = z^j$ ($1 \le j \le b$) and $V = 0$, we have $[z^{b+j}] = z^{j-1}$, so the low $b$ coefficients of $\delta Y$ are $A z^{j-1} \pmod{z^b}$. For $L = 0$, we have $\delta f_0 = A V$ and $\delta f_1 = B V$, while varying $x$ adds $(-A + (B + 2 f_2) z^b) V \pmod{z^{2b}}$. Thus
+\[
+  \delta Y \equiv 2(B + f_2) z^b V \pmod{z^{2b}}.
+\]
+Since $B + f_2(0) \neq 0$, these fill the high $b$ coefficients while fixing the low ones. Submersion and dominance follow.
+
+\smallskip
+\noindent\emph{(2) Simultaneous sharpness of $(d, (1 - d)/2)$.}
+We enlarge any prescribed proper closed exception in $\Sym^m(\PP^1 \times \PP^d)$ to contain collisions, degree drops, and nonsquarefree polynomials, then choose a map from part~(1) whose generic $m$-tuple misses it, defined over a number field $k$ splitting $R$. Pick $b$ roots $a_1, \dots, a_b$ of $R$, write $G(z) := z \prod_{i=1}^b (z - a_i)$, and mark the $m + 1$ points $0, a_1, \dots, a_b, \infty$. By CRT as in~\cite[Appendix~B.2]{Goe26a}, we pick $Q$ of degree $\le b$ nonvanishing at every finite mark so that $G - Q$ avoids the exception and reduces irreducibly modulo a test prime. We specialize $G(z) - t Q(z) = 0$ at powers of an integer congruent to $1$ at that test prime; we find degree-$m$ points $z$ over $k$ with $F = k(z) = k(x, [f])$ obeying
+\begin{equation}\label{eq:moving-disc}
+  h(z) \to \infty, \qquad N_F(\text{marks}, z) = O(1), \qquad
+  2(b - \rho) h(z) - O(1) \le \Delta \le 2 b h(z) + O(1)
+\end{equation}
+for every fixed $\rho > 0$ (the lower bound on $\Delta$ comes from the signed line inequality once the marks are fixed).
+
+By basepoint-freeness and degree counting, we see that $h(x) = b h(z) + O(1)$ and $H = b h(z) + O(1)$. Since $0$ absorbs $2b$ orders of $Y$ and $a_1, \dots, a_b$ absorb $b$ more, the remaining $(d - 2)b$ roots of $R$ add support weight at most $s(S) \le (d - 2)b h(z) + O(1)$. Outside $S$, $x$ is integral and $f(x)$ is a unit for every $l$. At $c = 0$, the coefficient of $b h(z)$ on the left of~\eqref{eq:moving-upper} equals $d - 1 - \eta$, whereas the right side approaches
+\[
+  (d - 2) + d + 2 \cdot \frac{1 - d}{2} = d - 1
+\]
+as $\rho, \eta \to 0$. If we reduce either the $H$-slope $d$ or the signed $\Delta$-slope $(1 - d)/2$ by any fixed positive amount while holding the other fixed, we contradict~\eqref{eq:moving-upper} (we use the lower bound in~\eqref{eq:moving-disc} for the negative $\Delta$ term, and large finite $l$ for uniform finite-$l$ bounds).
+
+For the point-scope slope $\beta = 1$ on $\PP^1 \times \PP^d$, we pick a fixed general polynomial whose fibre misses the exception, split it over a fixed base, move two roots and $\infty$ to $0, 1, \infty$, and invoke~\cite[Appendix~B.1]{Goe26a}. We see that $\Delta \le h + O(1)$ while the remaining $d - 2$ roots cost $(d - 2)h$, so $\beta \ge 1$ at $c = 0$. On the line alone, we already showed $\beta \ge 1/2$ for fixed split forms over $\QQ$ in Appendix~\ref{app:szpiro-proof}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{GMPS15}
+\raggedright
+
+\bibitem[AZ00]{AZ00}
+F.~Amoroso and U.~Zannier, \emph{A relative Dobrowolski lower bound over abelian extensions}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.~(4) \textbf{29} (2000), no.~3, 711--727, \href{https://www.numdam.org/item/ASNSP_2000_4_29_3_711_0/}{numdam.org/item/ASNSP\_2000\_4\_29\_3\_711\_0}
+
+\bibitem[BM16]{BM16}
+K.~Bou-Rabee and D.~B.~McReynolds, \emph{Characterizing linear groups in terms of growth properties}, Michigan Math.\ J.\ \textbf{65} (2016), no.~3, 599--611, \href{https://doi.org/10.1307/mmj/1472066150}{doi:10.1307/mmj/1472066150}
+
+\bibitem[BB94]{BB94}
+J.~Browkin and J.~Brzezi\'nski, \emph{Some remarks on the $abc$-conjecture}, Math.\ Comp.\ \textbf{62} (1994), no.~206, 931--939, \href{https://doi.org/10.1090/S0025-5718-1994-1218341-2}{doi:10.1090/S0025-5718-1994-1218341-2}
+
+\bibitem[BS22]{BS22}
+T.~C.~Burness and A.~Shalev, \emph{Permutation groups with restricted stabilizers}, J.\ Algebra \textbf{607} (2022), 160--185, \href{https://doi.org/10.1016/j.jalgebra.2021.08.012}{doi:10.1016/j.jalgebra.2021.08.012}
+
+\bibitem[DS05]{DS05}
+F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics \textbf{228}, Springer, New York, 2005, \href{https://doi.org/10.1007/978-0-387-27226-9}{doi:10.1007/978-0-387-27226-9}
+
+\bibitem[DM96]{DM96}
+J.~D.~Dixon and B.~Mortimer, \emph{Permutation Groups}, Graduate Texts in Mathematics \textbf{163}, Springer, New York, 1996, \href{https://doi.org/10.1007/978-1-4612-0731-3}{doi:10.1007/978-1-4612-0731-3}
+
+\bibitem[Goe26a]{Goe26a}
+D.~Goel, \emph{Conjugate configurations flip the discriminant penalty negative and unlock exception-free extended $abc$}, preprint (December 2026).
+
+\bibitem[Goe26b]{Goe26b}
+D.~Goel, \emph{Spanning curves break the Wronskian barrier that traps universal logarithmic jets}, preprint (December 2026).
+
+\bibitem[Goe26c]{Goe26c}
+D.~Goel, \emph{Berkovich trees rule out the extremal Wronskian models that survive every local test}, preprint (December 2026).
+
+\bibitem[Gra26]{Gr26}
+A.~Granville, \emph{A sum formula for finite subspaces in function fields and extensions of the $abc$-conjecture}, preprint (November 2026), \href{https://arxiv.org/abs/2611.39170}{arXiv:2611.39170v1}
+
+\bibitem[GNS18]{GNS18}
+M.~Grohe, D.~Neuen, and P.~Schweitzer, \emph{A faster isomorphism test for graphs of small degree}, in \emph{2018 IEEE 59th Annual Symposium on Foundations of Computer Science (FOCS)}, IEEE, 2018, pp.~89--100, \href{https://doi.org/10.1109/FOCS.2018.00018}{doi:10.1109/FOCS.2018.00018}
+
+\bibitem[GMPS15]{GMPS15}
+S.~Guest, J.~Morris, C.~E.~Praeger, and P.~Spiga, \emph{On the maximum orders of elements of finite almost simple groups and primitive permutation groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{367} (2015), no.~11, 7665--7694, \href{https://doi.org/10.1090/S0002-9947-2015-06293-X}{doi:10.1090/S0002-9947-2015-06293-X}
+
+\bibitem[GZ10]{GZ10}
+R.~M.~Guralnick and M.~E.~Zieve, \emph{Polynomials with $\mathrm{PSL}(2)$ monodromy}, Ann.\ of Math.~(2) \textbf{172} (2010), no.~2, 1321--1365, \href{https://doi.org/10.4007/annals.2010.172.1321}{doi:10.4007/annals.2010.172.1321}
+
+\bibitem[Kaw80]{Kaw80}
+Y.~Kawamata, \emph{On Bloch's conjecture}, Invent.\ Math.\ \textbf{57} (1980), no.~1, 97--100, \href{https://doi.org/10.1007/BF01389820}{doi:10.1007/BF01389820}
+
+\bibitem[Kiv18]{Kiv18}
+B.~Kivva, \emph{On the automorphism groups of distance-regular graphs and rank-$4$ primitive coherent configurations}, preprint (2018), \href{https://arxiv.org/abs/1802.06959}{arXiv:1802.06959}
+
+\bibitem[LS91]{LS91}
+M.~W.~Liebeck and J.~Saxl, \emph{Minimal degrees of primitive permutation groups, with an application to monodromy groups of covers of Riemann surfaces}, Proc.\ London Math.\ Soc.~(3) \textbf{63} (1991), no.~2, 266--314, \href{https://doi.org/10.1112/plms/s3-63.2.266}{doi:10.1112/plms/s3-63.2.266}
+
+\bibitem[L\"ob17]{Lob17}
+S.~L\"obrich, \emph{A gap in the spectrum of the Faltings height}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{29} (2017), no.~1, 289--305, \href{https://doi.org/10.5802/jtnb.980}{doi:10.5802/jtnb.980}
+
+\bibitem[Luc02]{Luc02}
+F.~Luca, \emph{The Diophantine equation $P(x) = n!$ and a result of M.~Overholt}, Glas.\ Mat.\ Ser.~III \textbf{37(57)} (2002), no.~2, 269--273, \href{https://hrcak.srce.hr/file/7833}{hrcak.srce.hr/file/7833}
+
+\bibitem[Mar23]{Mar23}
+A.~Mar\'oti, \emph{Minimal degree, base size, order: selected topics on primitive permutation groups}, Arch.\ Math.\ (Basel) \textbf{121} (2023), no.~5--6, 485--493, \href{https://doi.org/10.1007/s00013-023-01905-7}{doi:10.1007/s00013-023-01905-7}
+
+\bibitem[MZ15]{MZ15}
+D.~Mirandola and G.~Z\'emor, \emph{Critical pairs for the product Singleton bound}, IEEE Trans.\ Inform.\ Theory \textbf{61} (2015), no.~9, 4928--4937, \href{https://doi.org/10.1109/TIT.2015.2450207}{doi:10.1109/TIT.2015.2450207}
+
+\bibitem[Nov25]{Nov25}
+S.~Novakovi\'c, \emph{A note on some polynomial-factorial Diophantine equations}, Glas.\ Mat.\ Ser.~III \textbf{60(80)} (2025), no.~1, 21--38, \href{https://doi.org/10.3336/gm.60.1.02}{doi:10.3336/gm.60.1.02}
+
+\bibitem[ACH]{ACH}
+OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations}, preprint (December 11, 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{github.com/openai/math}
+
+\bibitem[W]{W}
+OpenAI, \emph{The $abc$ conjecture}, preprint (December 11, 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{github.com/openai/math}
+
+\bibitem[V]{V}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint (December 11, 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{github.com/openai/math}
+
+\bibitem[Ove93]{Ove93}
+M.~Overholt, \emph{The Diophantine equation $n! + 1 = m^2$}, Bull.\ London Math.\ Soc.\ \textbf{25} (1993), no.~2, 104, \href{https://doi.org/10.1112/blms/25.2.104}{doi:10.1112/blms/25.2.104}
+
+\bibitem[Sil09]{Sil09}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics \textbf{106}, Springer, Dordrecht, 2009, \href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}
+
+\bibitem[Voj87]{Voj87}
+P.~Vojta, \emph{Diophantine Approximations and Value Distribution Theory}, Lecture Notes in Mathematics \textbf{1239}, Springer, Berlin, 1987, \href{https://doi.org/10.1007/BFb0072989}{doi:10.1007/BFb0072989}
+
+\bibitem[Voj99]{Voj99}
+P.~Vojta, \emph{Integral points on subvarieties of semiabelian varieties, II}, Amer.\ J.\ Math.\ \textbf{121} (1999), no.~2, 283--313, \href{https://doi.org/10.1353/ajm.1999.0014}{doi:10.1353/ajm.1999.0014}
+
+\bibitem[Vou96]{Vou96}
+P.~Voutier, \emph{An effective lower bound for the height of algebraic numbers}, Acta Arith.\ \textbf{74} (1996), no.~1, 81--95, \href{https://doi.org/10.4064/aa-74-1-81-95}{doi:10.4064/aa-74-1-81-95}
+
+\bibitem[Was97]{Was97}
+L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics \textbf{83}, Springer, New York, 1997, \href{https://doi.org/10.1007/978-1-4612-1934-7}{doi:10.1007/978-1-4612-1934-7}
+
+\bibitem[Wil09]{Wil09}
+R.~A.~Wilson, \emph{The Finite Simple Groups}, Graduate Texts in Mathematics \textbf{251}, Springer, London, 2009, \href{https://doi.org/10.1007/978-1-84800-988-2}{doi:10.1007/978-1-84800-988-2}
+
+\end{thebibliography}
+
+\end{document}
