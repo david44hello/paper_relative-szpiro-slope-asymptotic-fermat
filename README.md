@@ -1,49 +1,37 @@
 # Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.25` (December 16, 2026)  
-**Preprint (Hexagon):** [hexagon:2612.02922](https://hexagonmath.org/2612.02922)  
-**Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25295362](https://doi.org/10.5281/zenodo.25295362)
-
-This repository contains the frozen manuscript (`v1.25`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/KCJSD.SJOHU  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25568280  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25295362  
+**Hexagon:** https://hexagonmath.org/2612.02922  
 
 ## Summary
 
-We apply relative logarithmic height inequalities over varying number fields of bounded relative degree `m` across four settings: ordinary-support slopes on sum hyperplanes (including seven-term cones and tangent surfaces with six stationary positions), generic discriminant slope bounds halving Szpiro's slope over varying fields, sharp unit-field costs, and asymptotic Fermat-type applications.
+We apply relative logarithmic height inequalities over varying number fields of bounded relative degree `m` across four topics: ordinary-support slopes on `(n + 1)`-term sum hyperplanes (including seven-term cones and tangent surfaces with six stationary positions), universal field costs `O(d^(3/7)(δ_F + log 2d))` for Galois towers alongside cyclotomic and Taylor obstructions, exact relative Szpiro and Faltings height walls (`B > 6` globally and `B > 3` generically), and discriminant-free asymptotic Fermat, Catalan–Pillai, and moving-polynomial/factorial bounds.
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/goel_field_costs_szpiro_v1.25.pdf` | Frozen `v1.25` manuscript PDF (30 pages) |
-| `paper/goel_field_costs_szpiro_v1.25.tex` | Public LaTeX source for `v1.25` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization companion |
-| `comparator/` | Frozen statement definitions and `lake comparator` configuration (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen Lean statement digest |
+- `paper/relative_szpiro_slope_asymptotic_fermat_v2.pdf` — Frozen `v2` manuscript PDF (31 pages).
+- `paper/relative_szpiro_slope_asymptotic_fermat_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1.25`](https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25/lean), Apache License 2.0).
+- Earlier release: tag [`v1.25`](https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Verified declarations (`82` unconditional `PROVED` + `9` `PROVED GIVEN` = `91` mapped declarations, `0` custom axioms):** Selected proof steps across all seven theorems in Lean 4 (`v4.35.0`, checked with `lake comparator` using `nanoda 0.4.32`), including the unit construction and the deductions of the Szpiro and Fermat bounds from the stated height, conductor, and family estimates.
-- **Scope boundary:** The underlying height, conductor, and algebraic-family estimates enter as explicit hypotheses and remain outside the formalization.
-
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/AUDIT.md`](lean/AUDIT.md) for the complete statement map and verification details.
+Lean 4 source: https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25/lean (checked with `lake comparator` using `nanoda` 0.4.32). 56 of 91 checked statements are proved unconditionally (eight projection-wall and seven-term arithmetic steps in Sections 2.1–2.2 and Appendix A, seventeen Table 2 ratio, group-order, Ree-group, leakage-share, and combinatorial steps in Section 3 and Appendix B, four quadratic-family and slope checks in Theorem 4(3), Lemma 4.1, and Theorem 5, seven Hall local, gap, Legendre-form, doubling, and iteration steps in Theorem 6, twelve Legendre/isogenous curve, principal-unit, double-root, golden-ratio unit-solution, and Catalan–Pillai steps in Appendix D, and eight polynomial-expansion, Chebyshev, factorial, and specialization steps in Section 5 and Appendix E), and 35 (nine deductions using cited results across Theorem 2(3), Lemma 4.1, Theorem 5, and Theorem 6, together with twenty-six deductions combining earlier inequalities, Riemann–Hurwitz counts, or family bounds across Theorems 1–7 and Appendices A and E) are proved from cited results of Goel 2026a, Goel 2026c, Silverman 2009, Diamond–Shurman 2005, Amoroso–Zannier 2000, and Voutier 1996 together with unformalized paper estimates, Riemann–Hurwitz counts, and divided family height bounds of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The seven main theorems themselves, heights over varying number fields, field costs, elliptic conductors and Faltings heights, Galois closures, finite simple group classification, and the relative Vojta inequality (1.11) are not formalized as stated.
 
 ## How to Verify
 
+From the repository root:
+
 ```bash
-cd lean
-lake build && lake env lean PrintAxioms.lean
+sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
+(cd lean && bash scripts/check.sh)
 ```
 
-## Companion Papers in This Five-Paper Series
-
-| Paper | Title | Repository | Hexagon | Zenodo (all versions) |
-| --- | --- | --- | --- | --- |
-| Paper 1 | *Conjugate Configurations Flip the Discriminant Penalty Negative and Unlock Exception-Free Extended abc* | [`david44hello/paper_conjugate-configurations-extended-abc`](https://github.com/david44hello/paper_conjugate-configurations-extended-abc) | [2612.02916](https://hexagonmath.org/2612.02916) | [doi:10.5281/zenodo.25295346](https://doi.org/10.5281/zenodo.25295346) |
-| Paper 2 | *Spanning Curves Break the Wronskian Barrier That Traps Universal Logarithmic Jets* | [`david44hello/paper_spanning-curves-wronskian-barrier`](https://github.com/david44hello/paper_spanning-curves-wronskian-barrier) | [2612.02917](https://hexagonmath.org/2612.02917) | [doi:10.5281/zenodo.25295348](https://doi.org/10.5281/zenodo.25295348) |
-| Paper 3 | *Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test* | [`david44hello/paper_berkovich-trees-wronskian-models`](https://github.com/david44hello/paper_berkovich-trees-wronskian-models) | [2612.02920](https://hexagonmath.org/2612.02920) | [doi:10.5281/zenodo.25295355](https://doi.org/10.5281/zenodo.25295355) |
-| Paper 4 | *Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat* | [`david44hello/paper_relative-szpiro-slope-asymptotic-fermat`](https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat) | [2612.02922](https://hexagonmath.org/2612.02922) | [doi:10.5281/zenodo.25295362](https://doi.org/10.5281/zenodo.25295362) |
-| Paper 5 | *Six-Exponential Effective abc Scale Slashed by Ten Orders of Magnitude* | [`david44hello/paper_six-exponential-effective-abc`](https://github.com/david44hello/paper_six-exponential-effective-abc) | [2612.02923](https://hexagonmath.org/2612.02923) | [doi:10.5281/zenodo.25295367](https://doi.org/10.5281/zenodo.25295367) |
+For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
 
 ## License
 

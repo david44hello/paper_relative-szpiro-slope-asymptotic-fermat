@@ -60,18 +60,28 @@
 
 \title[Relative Height Laws Halve Szpiro's Generic Discriminant Slope]{Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 15, 2026. This version: December 16, 2026.}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.25295363}{December 15, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/KCJSD.SJOHU}{mathpreprints.org/KCJSD.SJOHU}}
 \subjclass[2020]{Primary 11G50, 11D41, 14G40; Secondary 11G05, 11R29, 20B15}
 \keywords{Szpiro's inequality, Faltings height, varying number fields, finite primitive groups, asymptotic Fermat, extended abc, ruling projections, moving polynomials}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
-We study relative logarithmic height inequalities over varying number fields of bounded relative degree $m$, proving sharp bounds across four topics. On the $(n+1)$-term sum hyperplane, the infimal ordinary-support slope off exceptions of dimension $< q$ lies between the spanning-curve supremum $B_l$ and $\binom{l}{2}$ ($l = n - q + 1$). It drops below $\binom{l}{2}$ whenever $B_l < \binom{l}{2}$, and we settle seven-term cones as well as tangent surfaces with six stationary positions. For a varying base field $F$ of degree $d$ and root discriminant $\delta_F$, we prove universal field costs $O(d^{3/7}(\delta_F + \log 2d))$ for Galois towers and near-optimal bounds in every degree, alongside cyclotomic and Taylor obstructions. For elliptic curves, relative Szpiro and Faltings heights obey exact walls: admissible relative-discriminant slopes are $B > 6$ globally and $B > 3$ generically. We also prove discriminant-free asymptotic Fermat and Catalan--Pillai bounds, uniform moving-polynomial estimates, and simultaneous sharpness for moving polynomial values and factorials. Key steps of the proofs are verified in Lean 4.\footnotemark[1]
+We study relative logarithmic height inequalities over varying number fields of bounded relative degree $m$, proving sharp bounds across four topics. On the $(n+1)$-term sum hyperplane, the infimal ordinary-support slope off exceptions of dimension $< q$ lies between the spanning-curve supremum $B_l$ and $\binom{l}{2}$ ($l = n - q + 1$). It drops below $\binom{l}{2}$ whenever $B_l < \binom{l}{2}$, and we settle seven-term cones as well as tangent surfaces with six stationary positions. For a varying base field $F$ of degree $d$ and root discriminant $\delta_F$, we prove universal field costs $O(d^{3/7}(\delta_F + \log 2d))$ for Galois towers and near-optimal bounds in every degree, alongside cyclotomic and Taylor obstructions. For elliptic curves, relative Szpiro and Faltings heights obey exact walls: admissible relative-discriminant slopes are $B > 6$ globally and $B > 3$ generically. We also prove discriminant-free asymptotic Fermat and Catalan--Pillai bounds, uniform moving-polynomial estimates, and simultaneous sharpness for moving polynomial values and factorials.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\footnotetext[1]{We verify in Lean 4 selected steps of the proofs of all seven theorems, checked with lake comparator using nanoda 0.4.32. These include the unit construction and the deductions of the Szpiro and Fermat bounds from the stated height, conductor and family estimates, which enter as hypotheses. Lean source: \url{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25/lean}}\setcounter{footnote}{1}
+{\renewcommand{\footnotesize}{\fontsize{5.0}{5.5}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}[topsep=1pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-16, 14:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25295363}{doi:10.5281/zenodo.25295363} (latest \href{https://doi.org/10.5281/zenodo.25295362}{25295362}) $\cdot$ \href{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25}{GitHub v1.25} $\cdot$ \href{https://hexagonmath.org/2612.02922}{Hexagon 2612.02922}
+\item \textbf{2026-12-23, 14:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25568280}{doi:10.5281/zenodo.25568280} $\cdot$ \href{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat/tree/v1.25/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 56 of 91 checked statements are proved unconditionally (eight projection-wall and seven-term arithmetic steps in~Sections~2.1--2.2 and~Appendix~A, seventeen Table~2 ratio, group-order, Ree-group, leakage-share, and combinatorial steps in~Section~3 and~Appendix~B, four quadratic-family and slope checks in~Theorem~4(3), Lemma~4.1, and~Theorem~5, seven Hall local, gap, Legendre-form, doubling, and iteration steps in~Theorem~6, twelve Legendre/isogenous curve, principal-unit, double-root, golden-ratio unit-solution, and Catalan--Pillai steps in~Appendix~D, and eight polynomial-expansion, Chebyshev, factorial, and specialization steps in~Section~5 and~Appendix~E), and 35 (nine deductions using cited results across~Theorem~2(3), Lemma~4.1, Theorem~5, and~Theorem~6, together with twenty-six deductions combining earlier inequalities, Riemann--Hurwitz counts, or family bounds across~Theorems~1--7 and~Appendices~A and~E) are proved from cited results of Goel 2026a, Goel 2026c, Silverman 2009, Diamond--Shurman 2005, Amoroso--Zannier 2000, and Voutier 1996 together with unformalized paper estimates, Riemann--Hurwitz counts, and divided family height bounds of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The seven main theorems themselves, heights over varying number fields, field costs, elliptic conductors and Faltings heights, Galois closures, finite simple group classification, and the relative Vojta inequality~(1.11) are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \vspace{-3pt}
 \section{Introduction}\label{sec:intro}
@@ -1279,7 +1289,7 @@ For the point-scope slope $\beta = 1$ on $\PP^1 \times \PP^d$, we pick a fixed g
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{GMPS15}
 \raggedright
