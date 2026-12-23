@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 14:19:23 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `1187b049bd06c09922d64ff234e7d5af8a3f4679f7d924dd9d70da1928296539`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 14:19:21 UTC** (signed by DigiCert, serial `0x818253E0B7E5C3651145349FC7F3021E`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 14:19 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981317 at 2026-12-23 15:06:02 UTC** (block hash `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `1187b049bd06c09922d64ff234e7d5af8a3f4679f7d924dd9d70da1928296539`) at **`2026-12-23 14:19:21 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf.tsr` certifies `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf` (SHA-256 `76e92b1f2b8bd590094dd9aa96bdd397bd9c29d34ac766773e5f658963705d51`) at **`2026-12-23 14:19:21 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1187b049bd06c09922d64ff234e7d5af8a3f4679f7d924dd9d70da1928296539`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:19 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf.ots` certifies `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf` (SHA-256 `76e92b1f2b8bd590094dd9aa96bdd397bd9c29d34ac766773e5f658963705d51`) — **Pending Bitcoin confirmation — submitted 2026-12-23 14:19 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1187b049bd06c09922d64ff234e7d5af8a3f4679f7d924dd9d70da1928296539`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
+- **OpenTimestamps (`.ots`):** `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf.ots` certifies `relative_szpiro_slope_asymptotic_fermat_v2_frozen.pdf` (SHA-256 `76e92b1f2b8bd590094dd9aa96bdd397bd9c29d34ac766773e5f658963705d51`) — **Confirmed in Bitcoin block #981317 at `2026-12-23 15:06:02 UTC`** (block `00000000000000000000f6f691593b5877f0e4f1554dcc3bc6882e725949902d`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25568280
